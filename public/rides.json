@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T15:11:24.249478+00:00",
+  "generated_at": "2026-11-30T17:00:04.964578+00:00",
   "rides": {
     "records": [
       {
@@ -813,7 +813,7 @@
           "Ride Type": "weekly",
           "Display on Site": true,
           "Time": "06:00 AM",
-          "Wind Speed": 2.0,
+          "Wind Speed": 2,
           "Rain Probability": 0.11,
           "Location": "Weston Town Center",
           "Organizer Instagram Profile": "https://www.instagram.com/omg_cycling/",
