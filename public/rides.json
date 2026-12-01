@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T15:11:30.702403+00:00",
+  "generated_at": "2026-12-01T18:00:09.916226+00:00",
   "rides": {
     "records": [
       {
@@ -44,12 +44,12 @@
           "Ride Type": "weekly",
           "Display on Site": true,
           "Time": "06:00 AM",
-          "Wind Speed": 5.1,
-          "Rain Probability": 0.07,
+          "Wind Speed": 2.8,
+          "Rain Probability": 0.11,
           "Location": "Weston Town Center",
           "Organizer Instagram Profile": "https://www.instagram.com/omg_cycling/",
           "Last Checked At": "2026-12-01T15:11:18.000Z",
-          "Weather Summary": "Dry (7% rain), light winds 5 mph",
+          "Weather Summary": "Dry (11% rain), light winds 3 mph",
           "Pace": "22/23 mph",
           "Distance": "30",
           "Ride Name": "Wednesday Favorite Ride",
@@ -778,7 +778,7 @@
           "Ride Type": "weekly",
           "Display on Site": true,
           "Time": "5:30 AM",
-          "Wind Speed": 1.0,
+          "Wind Speed": 1,
           "Rain Probability": 0.17,
           "Location": "Alex's Bike Shop",
           "Organizer Instagram Profile": "https://www.instagram.com/alexbicycles/",
@@ -814,11 +814,11 @@
         "fields": {
           "Ride Type": "special_event",
           "Display on Site": true,
-          "Wind Speed": 5.5,
-          "Rain Probability": 0.09,
+          "Wind Speed": 7.7,
+          "Rain Probability": 0.04,
           "Location": "Alex's Bicycle Pro Shop",
           "Featured": true,
-          "Weather Summary": "Dry (9% rain), light winds 6 mph",
+          "Weather Summary": "Dry (4% rain), light winds 8 mph",
           "Distance": "100 / 50",
           "Ride Name": "One Last Ride 2026 — Alex's Bicycle Pro Shop",
           "Day of Week": "Saturday",
