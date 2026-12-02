@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T14:00:09.696826+00:00",
+  "generated_at": "2026-12-02T15:12:26.306659+00:00",
   "rides": {
     "records": [
       {
@@ -815,10 +815,10 @@
           "Ride Type": "special_event",
           "Display on Site": true,
           "Wind Speed": 8.6,
-          "Rain Probability": 0.02,
+          "Rain Probability": 0.06,
           "Location": "Alex's Bicycle Pro Shop",
           "Featured": true,
-          "Weather Summary": "Dry (2% rain), light winds 9 mph",
+          "Weather Summary": "Dry (6% rain), light winds 9 mph",
           "Distance": "100 / 50",
           "Ride Name": "One Last Ride 2026 — Alex's Bicycle Pro Shop",
           "Day of Week": "Saturday",
