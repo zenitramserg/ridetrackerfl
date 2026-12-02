@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T16:00:04.689274+00:00",
+  "generated_at": "2026-12-02T17:00:02.674974+00:00",
   "rides": {
     "records": [
       {
@@ -233,7 +233,7 @@
           "Organizer Instagram Profile": "https://www.instagram.com/teamrecoveryweston/",
           "Last Checked At": "2026-04-06T00:00:00.000Z",
           "Weather Summary": "Dry (3% rain), moderate winds 12 mph",
-          "Pace": "Recovery (C/D pace)",
+          "Pace": "20-23 mph (200-250w) · recovery, no sprint",
           "Distance": "30",
           "Ride Name": "Team Recovery Weston - Monday evening ride",
           "Day of Week": "Monday",
@@ -241,17 +241,19 @@
           "Ride Date": "2026-06-08",
           "Address Note": "1797 Bell Tower Ln, Weston, FL 33326",
           "Organizer": "Team Recovery Weston",
-          "Notes": "NEW STARTING LOCATION effective Monday October 19, 2026: moved from Origamy Gelato to GRIT Bike Lab, 1797 Bell Tower Ln, Weston FL 33326 (Weston Town Center). Time (6:30 PM), ride days (Mondays & Wednesdays) and distance (~30 miles) all unchanged. Tagline: Same team, same passion, new starting point. Spanish-speaking group. Source: Team Recovery Weston flyer, Oct 2026."
+          "Notes": "Recovery ride — no sprint. Pace 20-23 mph, 200-250 watts. Left-side rotation, 6 pullers. Please bring lights.\nStart: GRIT Bike Lab, 1797 Bell Tower Ln, Weston FL 33326 (Weston Town Center), 6:30 PM. Moved here from Origamy Gelato in October 2026; time, days (Mondays & Wednesdays) and distance (~30 miles) unchanged. Spanish-speaking group.\nStrava club: https://www.strava.com/clubs/1251815"
         },
         "site": {
           "time_min": 1110,
           "time_display": "6:30 PM",
-          "pace_label": "C/D groups",
+          "pace_label": "20–23 mph",
           "pace_groups": [
+            "fast",
+            "mod",
             "soc"
           ],
-          "pace_top": "soc",
-          "pace_nodrop": false,
+          "pace_top": "fast",
+          "pace_nodrop": true,
           "dist_display": "30 mi",
           "venue": "GRIT Bike Lab",
           "venue_detail": "Weston Town Center · 1797 Bell Tower Ln, Weston, FL 33326",
@@ -310,7 +312,7 @@
           "Organizer Instagram Profile": "https://www.instagram.com/teamrecoveryweston/",
           "Last Checked At": "2026-04-06T00:00:00.000Z",
           "Weather Summary": "Dry (9% rain), light winds 10 mph",
-          "Pace": "Recovery (C/D pace)",
+          "Pace": "20-23 mph (200-250w) · recovery, no sprint",
           "Distance": "30",
           "Ride Name": "Team Recovery Weston - Wednesday evening ride",
           "Day of Week": "Wednesday",
@@ -318,17 +320,19 @@
           "Ride Date": "2026-06-10",
           "Address Note": "1797 Bell Tower Ln, Weston, FL 33326",
           "Organizer": "Team Recovery Weston",
-          "Notes": "NEW STARTING LOCATION effective Monday October 19, 2026: moved from Origamy Gelato to GRIT Bike Lab, 1797 Bell Tower Ln, Weston FL 33326 (Weston Town Center). Time (6:30 PM), ride days (Mondays & Wednesdays) and distance (~30 miles) all unchanged. Tagline: Same team, same passion, new starting point. Spanish-speaking group. Source: Team Recovery Weston flyer, Oct 2026."
+          "Notes": "Recovery ride — no sprint. Pace 20-23 mph, 200-250 watts. Left-side rotation, 6 pullers. Please bring lights.\nStart: GRIT Bike Lab, 1797 Bell Tower Ln, Weston FL 33326 (Weston Town Center), 6:30 PM. Moved here from Origamy Gelato in October 2026; time, days (Mondays & Wednesdays) and distance (~30 miles) unchanged. Spanish-speaking group.\nNew route for 2026. Strava club event: https://www.strava.com/clubs/1251815/group_events/3411078300086828254"
         },
         "site": {
           "time_min": 1110,
           "time_display": "6:30 PM",
-          "pace_label": "C/D groups",
+          "pace_label": "20–23 mph",
           "pace_groups": [
+            "fast",
+            "mod",
             "soc"
           ],
-          "pace_top": "soc",
-          "pace_nodrop": false,
+          "pace_top": "fast",
+          "pace_nodrop": true,
           "dist_display": "30 mi",
           "venue": "GRIT Bike Lab",
           "venue_detail": "Weston Town Center · 1797 Bell Tower Ln, Weston, FL 33326",
@@ -981,6 +985,41 @@
           "venue_detail": "",
           "area": "Weston",
           "display_name": "Team Galiz Wednesday Evening Ride"
+        }
+      },
+      {
+        "id": "reck35UmKabTDKKaP",
+        "createdTime": "2026-03-27T14:43:19.000Z",
+        "fields": {
+          "Ride Type": "weekly",
+          "Display on Site": true,
+          "Time": "07:30 AM",
+          "Location": "Weston Town Center",
+          "Pace": "20/23 mph | Controlled Pace | No Drop",
+          "Distance": "30",
+          "Ride Name": "Wild Hogs Thursday Ride",
+          "Day of Week": "Thursday",
+          "Status": "confirmed",
+          "Address Note": "Japan Inn inside Weston Town Center Plaza",
+          "Organizer": "Wild Hogs Cycling",
+          "Notes": "No-drop group. Mirror of Tuesday ride. Instagram: @wildhogscycling. Bill (admin) approved listing Jul 2026."
+        },
+        "site": {
+          "time_min": 450,
+          "time_display": "7:30 AM",
+          "pace_label": "20–23 mph",
+          "pace_groups": [
+            "fast",
+            "mod",
+            "soc"
+          ],
+          "pace_top": "fast",
+          "pace_nodrop": true,
+          "dist_display": "30 mi",
+          "venue": "Weston Town Center",
+          "venue_detail": "Japan Inn inside Weston Town Center Plaza",
+          "area": "Weston",
+          "display_name": "Wild Hogs Thursday Ride"
         }
       },
       {
