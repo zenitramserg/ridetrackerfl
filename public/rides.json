@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T17:00:02.674974+00:00",
+  "generated_at": "2026-12-02T19:00:05.621495+00:00",
   "rides": {
     "records": [
       {
@@ -531,20 +531,20 @@
           "Display on Site": true,
           "Time": "06:30 PM",
           "Location": "GRIT Bike Lab, Weston Town Center",
-          "Organizer Instagram Profile": "https://www.instagram.com/teamrecoveryweston/",
+          "Organizer Instagram Profile": "https://www.instagram.com/gritbikelab/",
           "Last Checked At": "2026-10-30T14:14:46.000Z",
-          "Ride Name": "Team Recovery Weston × GRIT Bike Lab Social Ride",
+          "Ride Name": "GRIT Bike Lab Social Ride",
           "Day of Week": "Thursday",
           "Status": "confirmed",
           "Ride Date": "2026-10-29",
           "Address Note": "1797 Bell Tower Ln, Weston, FL 33326",
-          "Organizer": "Team Recovery Weston",
-          "Pace": "Easy Pace"
+          "Organizer": "GRIT. Bike Lab",
+          "Notes": "Weekly social ride hosted by GRIT. Bike Lab — Thursdays, 6:30 PM from the shop at Weston Town Center.\nEasy pace.\nContinuation of the GRIT Ride series that began with N° 001 on 2026-10-15. Other local clubs (OMG Cycling, Team Recovery Weston) repost and ride it, but GRIT. Bike Lab is the host."
         },
         "site": {
           "time_min": 1110,
           "time_display": "6:30 PM",
-          "pace_label": "Easy Pace",
+          "pace_label": "",
           "pace_groups": [],
           "pace_top": "unk",
           "pace_nodrop": false,
@@ -552,7 +552,7 @@
           "venue": "GRIT Bike Lab",
           "venue_detail": "Weston Town Center · 1797 Bell Tower Ln, Weston, FL 33326",
           "area": "Weston",
-          "display_name": "Team Recovery Weston × GRIT Bike Lab Social Ride"
+          "display_name": "GRIT Bike Lab Social Ride"
         }
       },
       {
