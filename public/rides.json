@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T14:00:14.420109+00:00",
+  "generated_at": "2026-12-03T15:00:05.924343+00:00",
   "rides": {
     "records": [
       {
@@ -810,40 +810,6 @@
           "venue_detail": "",
           "area": "Weston",
           "display_name": "Tuesday New Season"
-        }
-      },
-      {
-        "id": "recWrmbSvuG0ERUs0",
-        "createdTime": "2026-10-15T16:55:02.000Z",
-        "fields": {
-          "Ride Type": "special_event",
-          "Display on Site": true,
-          "Wind Speed": 6.3,
-          "Rain Probability": 0.02,
-          "Location": "Alex's Bicycle Pro Shop",
-          "Featured": true,
-          "Weather Summary": "Dry (2% rain), light winds 6 mph",
-          "Distance": "100 / 50",
-          "Ride Name": "One Last Ride 2026 — Alex's Bicycle Pro Shop",
-          "Day of Week": "Saturday",
-          "Status": "confirmed",
-          "Ride Date": "2026-12-05",
-          "Address Note": "16098 W State Rd 84 #3, Weston, FL 33326",
-          "Organizer": "Alex's Bicycle Pro Shop",
-          "Notes": "Year-end community ride. START AND FINISH both at Alex's Bicycle Pro Shop (loop). Two options: 100 miles (Century) or 50 miles (Half Century). Chance to WIN A 2028 BMC BICYCLE. Raffles and giveaways, on-course support. Sponsors: Oakley, Spaiki, Shokz, Just Recovery. Tagline: Enjoy an unforgettable ride with the South Florida cycling community. START TIME NOT YET ANNOUNCED - confirm with shop before promoting. Registration requirements also not yet stated. Source: Alex's Bicycle Pro Shop flyer, Oct 2026."
-        },
-        "site": {
-          "time_min": null,
-          "time_display": null,
-          "pace_label": "",
-          "pace_groups": [],
-          "pace_top": "unk",
-          "pace_nodrop": false,
-          "dist_display": "100/50 mi",
-          "venue": "Alex's Bicycle Pro Shop",
-          "venue_detail": "16098 W State Rd 84 #3, Weston, FL 33326",
-          "area": "Weston",
-          "display_name": "One Last Ride 2026"
         }
       },
       {
