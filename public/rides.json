@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T15:00:05.924343+00:00",
+  "generated_at": "2026-12-03T15:10:18.239837+00:00",
   "rides": {
     "records": [
       {
@@ -351,12 +351,12 @@
           "Rain Probability": 0.01,
           "Location": "MBO Brickell",
           "Organizer Instagram Profile": "https://www.instagram.com/mbo_tencycling/",
-          "Last Checked At": "2026-11-05T15:13:08.000Z",
+          "Last Checked At": "2026-12-03T15:10:08.000Z",
           "Weather Summary": "Dry (1% rain), winds 4 mph",
           "Ride Name": "Thirsty Thursday Group Ride",
           "Day of Week": "Thursday",
           "Status": "confirmed",
-          "Ride Date": "2026-11-05",
+          "Ride Date": "2026-12-03",
           "Organizer": "MBO Ten Cycling",
           "Pace": "Tempo+",
           "Address Note": "1100 SW 2nd St, Miami, FL"
@@ -460,14 +460,14 @@
           "Rain Probability": 0,
           "Location": "Weston Town Center",
           "Organizer Instagram Profile": "https://www.instagram.com/omg_cycling/",
-          "Last Checked At": "2026-10-29T14:13:12.000Z",
+          "Last Checked At": "2026-12-03T15:10:08.000Z",
           "Weather Summary": "Dry (0% rain), winds 2 mph",
           "Pace": "24 /26 mph",
           "Distance": "40",
           "Ride Name": "Thursday Tempo Ride",
           "Day of Week": "Thursday",
           "Status": "confirmed",
-          "Ride Date": "2026-10-29",
+          "Ride Date": "2026-12-03",
           "Organizer": "OMG Cycling",
           "Address Note": "Behind Bank of America"
         },
