@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T19:00:05.621495+00:00",
+  "generated_at": "2026-12-03T14:00:14.420109+00:00",
   "rides": {
     "records": [
       {
@@ -818,11 +818,11 @@
         "fields": {
           "Ride Type": "special_event",
           "Display on Site": true,
-          "Wind Speed": 8.6,
-          "Rain Probability": 0.06,
+          "Wind Speed": 6.3,
+          "Rain Probability": 0.02,
           "Location": "Alex's Bicycle Pro Shop",
           "Featured": true,
-          "Weather Summary": "Dry (6% rain), light winds 9 mph",
+          "Weather Summary": "Dry (2% rain), light winds 6 mph",
           "Distance": "100 / 50",
           "Ride Name": "One Last Ride 2026 — Alex's Bicycle Pro Shop",
           "Day of Week": "Saturday",
@@ -1388,6 +1388,7 @@
           "Name": "Team Recovery Weston",
           "Active": true,
           "Type": "Group",
+          "Strava URL": "https://www.strava.com/clubs/1251815",
           "Instagram URL": "https://www.instagram.com/teamrecoveryweston/",
           "Instagram Handle": "teamrecoveryweston"
         }
