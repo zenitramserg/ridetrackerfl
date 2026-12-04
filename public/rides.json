@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T15:10:18.239837+00:00",
+  "generated_at": "2026-12-04T14:00:05.359862+00:00",
   "rides": {
     "records": [
       {
@@ -388,14 +388,14 @@
           "Organizer Instagram Profile": "https://www.instagram.com/omg_cycling/",
           "Last Checked At": "2026-11-27T15:16:01.000Z",
           "Weather Summary": "Dry (0% rain), winds 1 mph",
+          "Pace": "22/24 mph",
+          "Distance": "30",
           "Ride Name": "Friday Recovery Ride",
           "Day of Week": "Friday",
           "Status": "confirmed",
           "Ride Date": "2026-11-27",
-          "Organizer": "OMG Cycling",
-          "Pace": "22/24 mph",
-          "Distance": "30 mi",
-          "Address Note": "Behind Bank of America"
+          "Address Note": "Weston Town Center — behind Bank of America",
+          "Organizer": "OMG Cycling"
         },
         "site": {
           "time_min": 420,
@@ -408,7 +408,7 @@
           "pace_nodrop": false,
           "dist_display": "30 mi",
           "venue": "Weston Town Center",
-          "venue_detail": "Behind Bank of America",
+          "venue_detail": "Weston Town Center — behind Bank of America",
           "area": "Weston",
           "display_name": "Friday Recovery Ride"
         }
@@ -560,7 +560,6 @@
         "createdTime": "2026-04-09T20:42:34.000Z",
         "fields": {
           "Ride Type": "weekly",
-          "Display on Site": true,
           "Time": "06:00 AM",
           "Wind Speed": 4.9,
           "Rain Probability": 0.03,
@@ -568,27 +567,26 @@
           "Organizer Instagram Profile": "https://www.instagram.com/omg_cycling/",
           "Last Checked At": "2026-10-30T14:14:46.000Z",
           "Weather Summary": "Dry (3% rain), winds 5 mph",
+          "Needs Review": true,
           "Distance": "30",
           "Ride Name": "Friday Recovery Ride",
           "Day of Week": "Friday",
           "Status": "confirmed",
           "Ride Date": "2026-10-30",
           "Organizer": "OMG Cycling",
-          "Pace": "22/24 mph",
-          "Address Note": "Behind Bank of America"
+          "Notes": "SUPERSEDED 2026-12-03 — OMG moved the Friday Recovery Ride to 7:00 AM. Live record is recEh12UqKHT2y0Lb.\nThis record held the 6:00 AM time; its most recent evidence was 2026-10-30. The 7:00 AM start is confirmed by OMG's own Instagram story scraped 2026-11-27. Kept for history — do not restore.",
+          "Display on Site": true
         },
         "site": {
           "time_min": 360,
           "time_display": "6:00 AM",
-          "pace_label": "22–24 mph",
-          "pace_groups": [
-            "fast"
-          ],
-          "pace_top": "fast",
+          "pace_label": "",
+          "pace_groups": [],
+          "pace_top": "unk",
           "pace_nodrop": false,
           "dist_display": "30 mi",
           "venue": "Weston Town Center",
-          "venue_detail": "Behind Bank of America",
+          "venue_detail": "",
           "area": "Weston",
           "display_name": "Friday Recovery Ride"
         }
