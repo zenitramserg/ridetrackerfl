@@ -560,6 +560,7 @@
         "createdTime": "2026-04-09T20:42:34.000Z",
         "fields": {
           "Ride Type": "weekly",
+          "Display on Site": true,
           "Time": "06:00 AM",
           "Wind Speed": 4.9,
           "Rain Probability": 0.03,
@@ -574,8 +575,7 @@
           "Status": "confirmed",
           "Ride Date": "2026-10-30",
           "Organizer": "OMG Cycling",
-          "Notes": "SUPERSEDED 2026-12-03 — OMG moved the Friday Recovery Ride to 7:00 AM. Live record is recEh12UqKHT2y0Lb.\nThis record held the 6:00 AM time; its most recent evidence was 2026-10-30. The 7:00 AM start is confirmed by OMG's own Instagram story scraped 2026-11-27. Kept for history — do not restore.",
-          "Display on Site": true
+          "Notes": "SUPERSEDED 2026-12-03 — OMG moved the Friday Recovery Ride to 7:00 AM. Live record is recEh12UqKHT2y0Lb.\nThis record held the 6:00 AM time; its most recent evidence was 2026-10-30. The 7:00 AM start is confirmed by OMG's own Instagram story scraped 2026-11-27. Kept for history — do not restore."
         },
         "site": {
           "time_min": 360,
