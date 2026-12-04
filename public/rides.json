@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T14:00:05.359862+00:00",
+  "generated_at": "2026-12-04T15:13:22.208884+00:00",
   "rides": {
     "records": [
       {
@@ -1027,12 +1027,12 @@
         "fields": {
           "Ride Type": "weekly",
           "Display on Site": true,
-          "Time": "06:00 AM",
+          "Time": "6:30 AM",
           "Wind Speed": 7.4,
           "Rain Probability": 0,
           "Location": "Weston Town Center",
           "Organizer Instagram Profile": "https://www.instagram.com/omg_cycling/",
-          "Last Checked At": "2026-11-28T15:12:18.000Z",
+          "Last Checked At": "2026-12-04T17:00:00.000Z",
           "Weather Summary": "Dry (0% rain), winds 7 mph",
           "Pace": "23-25mph",
           "Distance": "42/52/62",
@@ -1040,13 +1040,14 @@
           "Day of Week": "Saturday",
           "Status": "confirmed",
           "Ride Date": "2026-11-28",
+          "Address Note": "Weston Town Center — behind Graziano's",
           "Organizer": "OMG Cycling",
-          "Is Primary Listing": true,
-          "Address Note": "Behind Graziano's, Weston Town Center"
+          "Notes": "NEW START TIME: 6:30 AM (was 6:00 AM). NEW ROUTE for winter.\nStart: Weston Town Center, behind Graziano's\nControl pace: 23/25 mph\nRoute available on Garmin Connect. Source: OMG Cycling flyer, Dec 2026.",
+          "Is Primary Listing": true
         },
         "site": {
-          "time_min": 360,
-          "time_display": "6:00 AM",
+          "time_min": 390,
+          "time_display": "6:30 AM",
           "pace_label": "23–25 mph",
           "pace_groups": [
             "fast"
@@ -1055,7 +1056,7 @@
           "pace_nodrop": false,
           "dist_display": "42/52/62 mi",
           "venue": "Weston Town Center",
-          "venue_detail": "Behind Graziano's, Weston Town Center",
+          "venue_detail": "Weston Town Center — behind Graziano's",
           "area": "Weston",
           "display_name": "Saturday Palomos 2.0"
         }
