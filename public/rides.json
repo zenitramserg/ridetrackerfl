@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T15:10:34.215561+00:00",
+  "generated_at": "2026-12-08T14:00:05.229547+00:00",
   "rides": {
     "records": [
       {
@@ -190,11 +190,11 @@
           "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "7:30 AM",
-          "Wind Speed": 11,
-          "Rain Probability": 0.09,
+          "Wind Speed": 12.0,
+          "Rain Probability": 0.02,
           "Location": "The Ranch",
           "Last Checked At": "2026-12-05T15:15:09.000Z",
-          "Weather Summary": "Dry (9% rain), light winds 11 mph",
+          "Weather Summary": "Dry (2% rain), moderate winds 12 mph",
           "Ride Name": "The Ranch Ride Experience - Year End Edition",
           "Day of Week": "Sunday",
           "Status": "confirmed",
