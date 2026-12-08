@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T15:00:16.409003+00:00",
+  "generated_at": "2026-12-08T15:11:55.075825+00:00",
   "rides": {
     "records": [
       {
@@ -593,6 +593,7 @@
         "createdTime": "2026-04-09T20:42:34.000Z",
         "fields": {
           "Ride Type": "weekly",
+          "Display on Site": true,
           "Wind Speed": 4.9,
           "Rain Probability": 0.03,
           "Location": "Weston Town Center",
@@ -606,8 +607,7 @@
           "Status": "confirmed",
           "Ride Date": "2026-10-30",
           "Organizer": "OMG Cycling",
-          "Notes": "SUPERSEDED — OMG moved the Friday Recovery Ride to 7:00 AM for winter. Live record is recEh12UqKHT2y0Lb.\nThis record held the old 6:00 AM time. Hiding it via Status and Display on Site did not hold — the scraper reverted both on 2026-12-03 and it reappeared on the site as a duplicate. Name prefixed and Time cleared on 2026-12-08 to break the organizer + day + time match.\nIf OMG move back to 6:00 AM, expect the scraper to create a NEW record rather than revive this one. Do not restore this record.",
-          "Display on Site": true
+          "Notes": "SUPERSEDED — OMG moved the Friday Recovery Ride to 7:00 AM for winter. Live record is recEh12UqKHT2y0Lb.\nThis record held the old 6:00 AM time. Hiding it via Status and Display on Site did not hold — the scraper reverted both on 2026-12-03 and it reappeared on the site as a duplicate. Name prefixed and Time cleared on 2026-12-08 to break the organizer + day + time match.\nIf OMG move back to 6:00 AM, expect the scraper to create a NEW record rather than revive this one. Do not restore this record."
         },
         "site": {
           "time_min": null,
@@ -774,18 +774,18 @@
           "Ride Type": "weekly",
           "Display on Site": true,
           "Time": "5:30 AM",
-          "Wind Speed": 1,
-          "Rain Probability": 0.17,
+          "Wind Speed": 1.3,
+          "Rain Probability": 0.0,
           "Location": "Alex's Bike Shop",
           "Organizer Instagram Profile": "https://www.instagram.com/alexbicycles/",
-          "Last Checked At": "2026-12-01T15:11:18.000Z",
-          "Weather Summary": "Dry (17% rain), light winds 1 mph",
+          "Last Checked At": "2026-12-08T15:11:47.000Z",
+          "Weather Summary": "Dry (0% rain), light winds 1 mph",
           "Pace": "24/26",
           "Distance": "43",
           "Ride Name": "OMG Cycling - Tuesday New Season ",
           "Day of Week": "Tuesday",
           "Status": "confirmed",
-          "Ride Date": "2026-12-01",
+          "Ride Date": "2026-12-08",
           "Organizer": "OMG Cycling"
         },
         "site": {
