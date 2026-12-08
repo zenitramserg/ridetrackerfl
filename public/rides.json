@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T14:00:05.229547+00:00",
+  "generated_at": "2026-12-08T15:00:16.409003+00:00",
   "rides": {
     "records": [
       {
@@ -190,7 +190,7 @@
           "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "7:30 AM",
-          "Wind Speed": 12.0,
+          "Wind Speed": 12,
           "Rain Probability": 0.02,
           "Location": "The Ranch",
           "Last Checked At": "2026-12-05T15:15:09.000Z",
@@ -593,8 +593,6 @@
         "createdTime": "2026-04-09T20:42:34.000Z",
         "fields": {
           "Ride Type": "weekly",
-          "Display on Site": true,
-          "Time": "06:00 AM",
           "Wind Speed": 4.9,
           "Rain Probability": 0.03,
           "Location": "Weston Town Center",
@@ -603,16 +601,17 @@
           "Weather Summary": "Dry (3% rain), winds 5 mph",
           "Needs Review": true,
           "Distance": "30",
-          "Ride Name": "Friday Recovery Ride",
+          "Ride Name": "[SUPERSEDED] Friday Recovery Ride (old 6:00 AM time)",
           "Day of Week": "Friday",
           "Status": "confirmed",
           "Ride Date": "2026-10-30",
           "Organizer": "OMG Cycling",
-          "Notes": "SUPERSEDED 2026-12-03 — OMG moved the Friday Recovery Ride to 7:00 AM. Live record is recEh12UqKHT2y0Lb.\nThis record held the 6:00 AM time; its most recent evidence was 2026-10-30. The 7:00 AM start is confirmed by OMG's own Instagram story scraped 2026-11-27. Kept for history — do not restore."
+          "Notes": "SUPERSEDED — OMG moved the Friday Recovery Ride to 7:00 AM for winter. Live record is recEh12UqKHT2y0Lb.\nThis record held the old 6:00 AM time. Hiding it via Status and Display on Site did not hold — the scraper reverted both on 2026-12-03 and it reappeared on the site as a duplicate. Name prefixed and Time cleared on 2026-12-08 to break the organizer + day + time match.\nIf OMG move back to 6:00 AM, expect the scraper to create a NEW record rather than revive this one. Do not restore this record.",
+          "Display on Site": true
         },
         "site": {
-          "time_min": 360,
-          "time_display": "6:00 AM",
+          "time_min": null,
+          "time_display": null,
           "pace_label": "",
           "pace_groups": [],
           "pace_top": "unk",
@@ -621,7 +620,7 @@
           "venue": "Weston Town Center",
           "venue_detail": "",
           "area": "Weston",
-          "display_name": "Friday Recovery Ride"
+          "display_name": "[SUPERSEDED] Friday Recovery Ride (old 6:00 AM time)"
         }
       },
       {
