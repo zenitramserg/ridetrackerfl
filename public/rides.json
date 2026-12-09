@@ -663,8 +663,11 @@
           "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "7:00 AM",
+          "Wind Speed": 6.2,
+          "Rain Probability": 0,
           "Location": "Markham Park — South Boat Ramp",
           "Organizer Instagram Profile": "https://www.instagram.com/teamgaliz/",
+          "Weather Summary": "Dry (0% rain), light winds 6 mph",
           "Pace": "Social",
           "Distance": "50",
           "Ride Name": "Team Galiz Holiday Parrillada Ride",
@@ -672,10 +675,7 @@
           "Status": "confirmed",
           "Ride Date": "2026-12-12",
           "Organizer": "Team Galiz",
-          "Notes": "Holiday Parrillada — Team Galiz year-end social ride and barbecue.\nPedals up 7:00 AM from Markham Park, South Boat Ramp.\n50-mile social ride. SAG car on route.\nMusic and soft drinks after the ride. BYOB.\n$25 donation — Zelle to Admin1@teamgaliz.com\nDetails from the Team Galiz flyer, Dec 2026.",
-          "Weather Summary": "Dry (0% rain), light winds 6 mph",
-          "Rain Probability": 0.0,
-          "Wind Speed": 6.2
+          "Notes": "Holiday Parrillada — Team Galiz year-end social ride and barbecue.\nPedals up 7:00 AM from Markham Park, South Boat Ramp.\n50-mile social ride. SAG car on route.\nMusic and soft drinks after the ride. BYOB.\n$25 donation — Zelle to Admin1@teamgaliz.com\nDetails from the Team Galiz flyer, Dec 2026."
         },
         "site": {
           "time_min": 420,
