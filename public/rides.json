@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T17:00:05.366530+00:00",
+  "generated_at": "2026-12-09T18:00:05.552699+00:00",
   "rides": {
     "records": [
       {
@@ -654,6 +654,43 @@
           "venue_detail": "",
           "area": "Weston",
           "display_name": "[SUPERSEDED] Friday Recovery Ride (old 6:00 AM time)"
+        }
+      },
+      {
+        "id": "recO1ohSg2chkj7Cn",
+        "createdTime": "2026-12-09T17:18:46.000Z",
+        "fields": {
+          "Ride Type": "special_event",
+          "Display on Site": true,
+          "Time": "7:00 AM",
+          "Location": "Markham Park — South Boat Ramp",
+          "Organizer Instagram Profile": "https://www.instagram.com/teamgaliz/",
+          "Pace": "Social",
+          "Distance": "50",
+          "Ride Name": "Team Galiz Holiday Parrillada Ride",
+          "Day of Week": "Saturday",
+          "Status": "confirmed",
+          "Ride Date": "2026-12-12",
+          "Organizer": "Team Galiz",
+          "Notes": "Holiday Parrillada — Team Galiz year-end social ride and barbecue.\nPedals up 7:00 AM from Markham Park, South Boat Ramp.\n50-mile social ride. SAG car on route.\nMusic and soft drinks after the ride. BYOB.\n$25 donation — Zelle to Admin1@teamgaliz.com\nDetails from the Team Galiz flyer, Dec 2026.",
+          "Weather Summary": "Dry (0% rain), light winds 6 mph",
+          "Rain Probability": 0.0,
+          "Wind Speed": 6.2
+        },
+        "site": {
+          "time_min": 420,
+          "time_display": "7:00 AM",
+          "pace_label": "No-drop",
+          "pace_groups": [
+            "soc"
+          ],
+          "pace_top": "soc",
+          "pace_nodrop": false,
+          "dist_display": "50 mi",
+          "venue": "Markham Park",
+          "venue_detail": "South Boat Ramp",
+          "area": "Weston",
+          "display_name": "Team Galiz Holiday Parrillada Ride"
         }
       },
       {
