@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T15:11:55.075825+00:00",
+  "generated_at": "2026-12-09T03:00:19.731133+00:00",
   "rides": {
     "records": [
       {
@@ -775,7 +775,7 @@
           "Display on Site": true,
           "Time": "5:30 AM",
           "Wind Speed": 1.3,
-          "Rain Probability": 0.0,
+          "Rain Probability": 0,
           "Location": "Alex's Bike Shop",
           "Organizer Instagram Profile": "https://www.instagram.com/alexbicycles/",
           "Last Checked At": "2026-12-08T15:11:47.000Z",
