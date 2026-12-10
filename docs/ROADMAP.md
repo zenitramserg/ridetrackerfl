@@ -110,10 +110,10 @@ Savings to revisit:
   by hand. Fix: never change Status on a record that is hidden or past. This also covers
   the MBO Christmas entry after Dec 19, when the next MBO Saturday 6:30 flyer could
   match it and revive the past Christmas record.
-- **Friday Recovery Ride time (OMG)**: the Dec 10 sighting matched the old 6:00 AM entry
-  (ride_id 8d4ed29d, still linked to the SUPERSEDED record), so OMG may be back at 6:00.
-  The live record recEh12UqKHT2y0Lb says 7:00. Once the time is confirmed, re-link the
-  entry to the live record (and fix its time if needed).
+- ~~**Friday Recovery Ride time (OMG)**~~ — done 2026-12-10. OMG is back at 6:00 AM
+  (confirmed by Sergio). Live record recEh12UqKHT2y0Lb set to 6:00 AM / Dec 11, and the
+  state-DB entry 8d4ed29d re-linked to it from the SUPERSEDED record. Previous S3 version
+  for rollback: `EmmmEU3ztLxisel.7eYRbgwuYFOWLkkm`.
 - **Stale state-DB entries**: an FP Bike Shop ride ("Weston Cyclists Get Active", ride_id
   53fa06e0) is filed under MBO Ten Cycling with a dead Airtable link, so it shows up in
   report "moved or retimed?" warnings.
