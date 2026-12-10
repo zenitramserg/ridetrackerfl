@@ -1,6 +1,6 @@
 # RideTrackerFL Roadmap
 
-_Last updated: 2026-11-24_
+_Last updated: 2026-12-10_
 
 ## Where things stand
 
@@ -12,7 +12,9 @@ _Last updated: 2026-11-24_
   (e4389aa), and makes about one Airtable request per run (86c7008). The Airtable free
   plan allows about 1,000 requests a month, and the 15-minute sync hit that limit on
   2026-11-15.
-- **Daily cloud scan**: ECS Fargate in us-east-2, scheduled 10:00 ET. Runs the `:latest`
+- **Daily cloud scan**: ECS Fargate in us-east-2, scheduled 10:00 ET. Since the
+  `github-token` secret went live (Oct 17), the scan also publishes `rides.json` to the
+  site itself, so the site stays fresh even when the Mac is asleep. Runs the `:latest`
   image in ECR `ridetrackerfl`. Sends a detailed email report (NEW / CHECK / REJECTED /
   RE-CONFIRMED, with Airtable links) through SNS.
 - **Story limits**: omg_cycling is at 60 slides; alexbicycles, teamrecoveryweston and
@@ -27,6 +29,21 @@ _Last updated: 2026-11-24_
 - Data fixes: 5K run and the OMG ride in Colombia hidden, the Nov 5
   Team Recovery × GRIT ride fixed, and the Weston Flyers Thanksgiving ride's
   Instagram link corrected.
+
+## Recently done (Dec 2026)
+
+- **Linking fix (29999db) confirmed in production**: Dec 1 (MBO Christmas Ride), Dec 5
+  (The Ranch Ride) and Dec 9 (MBO Christmas Social Ride) were each created as their own
+  record, with no wrong links.
+- **[SUPERSEDED] Friday Recovery Ride (recNVXs6XqsKevcQK) removed from the site**, 2026-12-10.
+  It had been live since Dec 8. Two things kept reviving it: the scan resets Status to
+  `confirmed` on every sighting, and the laptop sync's auto-restore matched an expired OMG
+  Friday special. Fixed with a NO AUTO-RESTORE note plus Status hidden / Display off.
+- **MBO Girls Ride – Stronger Together (recmaYHKKI6Cw9yEo)** restored to May 23 / `past`.
+  An old state-DB entry linked to it kept absorbing MBO Saturday 6:30 sightings (dates
+  went May 23 → Nov 7 → Dec 19). That entry (ride_id 9ea49ec8) now links to the real
+  MBO Christmas Ride record, recT5veSUL9DbqemQ. Previous S3 version for rollback:
+  `5arqIlcBXVyvxQfEPQ_8EKOFMP3WaqvV`.
 
 ## Critical path: Android and iOS apps
 
@@ -88,6 +105,20 @@ Savings to revisit:
      Aldridge Charity Ride → special_event). Shell record recES0YkEq1lBggMM set to hidden.
   4. The hidden "Ride for Team USA" record (recSvTJiQEk45M4gD) had its date overwritten
      to Nov 21 by the bad linking. Restore it if the record is kept for history.
+- **Scan updates revive hidden records** (high priority): `push_updated_rides` writes
+  `status` (airtable_writer.py:587), so any sighting un-hides a record that was hidden
+  by hand. Fix: never change Status on a record that is hidden or past. This also covers
+  the MBO Christmas entry after Dec 19, when the next MBO Saturday 6:30 flyer could
+  match it and revive the past Christmas record.
+- **Friday Recovery Ride time (OMG)**: the Dec 10 sighting matched the old 6:00 AM entry
+  (ride_id 8d4ed29d, still linked to the SUPERSEDED record), so OMG may be back at 6:00.
+  The live record recEh12UqKHT2y0Lb says 7:00. Once the time is confirmed, re-link the
+  entry to the live record (and fix its time if needed).
+- **Stale state-DB entries**: an FP Bike Shop ride ("Weston Cyclists Get Active", ride_id
+  53fa06e0) is filed under MBO Ten Cycling with a dead Airtable link, so it shows up in
+  report "moved or retimed?" warnings.
+- **Specialized Coconut Grove Sunday Ride** shows in every sync's "hidden weekly ride"
+  warning. Add NO AUTO-RESTORE if it is hidden on purpose.
 - **Classifier**: one-off events (e.g. Play Like Iker) are sometimes typed `weekly_ride`,
   which lets the dedup step merge them into recurring rides. Worth tightening.
 - **Thirsty Thursday (MBO Ten Cycling)** starts at MBO Brickell, in Miami. Hide it or keep it?
