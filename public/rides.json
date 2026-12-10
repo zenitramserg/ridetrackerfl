@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T15:50:06.799957+00:00",
+  "generated_at": "2026-12-10T18:33:26.940216+00:00",
   "rides": {
     "records": [
       {
@@ -447,7 +447,7 @@
         "fields": {
           "Ride Type": "weekly",
           "Display on Site": true,
-          "Time": "7:00 AM",
+          "Time": "6:00 AM",
           "Wind Speed": 1.1,
           "Rain Probability": 0,
           "Location": "Weston Town Center",
@@ -459,13 +459,14 @@
           "Ride Name": "Friday Recovery Ride",
           "Day of Week": "Friday",
           "Status": "confirmed",
-          "Ride Date": "2026-11-27",
+          "Ride Date": "2026-12-11",
           "Address Note": "Weston Town Center — behind Bank of America",
-          "Organizer": "OMG Cycling"
+          "Organizer": "OMG Cycling",
+          "Notes": "Time back to 6:00 AM (confirmed by Sergio, 2026-12-10). The 7:00 AM below was the winter time from the Nov 27 story."
         },
         "site": {
-          "time_min": 420,
-          "time_display": "7:00 AM",
+          "time_min": 360,
+          "time_display": "6:00 AM",
           "pace_label": "22–24 mph",
           "pace_groups": [
             "fast"
