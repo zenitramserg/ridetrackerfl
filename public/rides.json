@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T15:00:05.531754+00:00",
+  "generated_at": "2026-12-10T15:13:58.482190+00:00",
   "rides": {
     "records": [
       {
@@ -191,7 +191,7 @@
           "Display on Site": true,
           "Time": "7:30 AM",
           "Wind Speed": 12.9,
-          "Rain Probability": 0.0,
+          "Rain Probability": 0,
           "Location": "The Ranch",
           "Last Checked At": "2026-12-05T15:15:09.000Z",
           "Weather Summary": "Dry (0% rain), moderate winds 13 mph",
@@ -526,14 +526,14 @@
           "Rain Probability": 0,
           "Location": "Weston Town Center",
           "Organizer Instagram Profile": "https://www.instagram.com/omg_cycling/",
-          "Last Checked At": "2026-12-03T15:10:08.000Z",
+          "Last Checked At": "2026-12-10T15:13:41.000Z",
           "Weather Summary": "Dry (0% rain), winds 2 mph",
           "Pace": "24 /26 mph",
           "Distance": "40",
           "Ride Name": "Thursday Tempo Ride",
           "Day of Week": "Thursday",
           "Status": "confirmed",
-          "Ride Date": "2026-12-03",
+          "Ride Date": "2026-12-10",
           "Organizer": "OMG Cycling",
           "Address Note": "Behind Bank of America"
         },
@@ -627,18 +627,18 @@
         "fields": {
           "Ride Type": "weekly",
           "Display on Site": true,
-          "Wind Speed": 4.9,
-          "Rain Probability": 0.03,
+          "Wind Speed": 5.3,
+          "Rain Probability": 0.0,
           "Location": "Weston Town Center",
           "Organizer Instagram Profile": "https://www.instagram.com/omg_cycling/",
-          "Last Checked At": "2026-10-30T14:14:46.000Z",
-          "Weather Summary": "Dry (3% rain), winds 5 mph",
+          "Last Checked At": "2026-12-10T15:13:41.000Z",
+          "Weather Summary": "Dry (0% rain), light winds 5 mph",
           "Needs Review": true,
           "Distance": "30",
           "Ride Name": "[SUPERSEDED] Friday Recovery Ride (old 6:00 AM time)",
           "Day of Week": "Friday",
           "Status": "confirmed",
-          "Ride Date": "2026-10-30",
+          "Ride Date": "2026-12-11",
           "Organizer": "OMG Cycling",
           "Notes": "SUPERSEDED — OMG moved the Friday Recovery Ride to 7:00 AM for winter. Live record is recEh12UqKHT2y0Lb.\nThis record held the old 6:00 AM time. Hiding it via Status and Display on Site did not hold — the scraper reverted both on 2026-12-03 and it reappeared on the site as a duplicate. Name prefixed and Time cleared on 2026-12-08 to break the organizer + day + time match.\nIf OMG move back to 6:00 AM, expect the scraper to create a NEW record rather than revive this one. Do not restore this record."
         },
