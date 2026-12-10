@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T15:13:58.482190+00:00",
+  "generated_at": "2026-12-10T15:49:44.906630+00:00",
   "rides": {
     "records": [
       {
@@ -626,9 +626,8 @@
         "createdTime": "2026-04-09T20:42:34.000Z",
         "fields": {
           "Ride Type": "weekly",
-          "Display on Site": true,
           "Wind Speed": 5.3,
-          "Rain Probability": 0.0,
+          "Rain Probability": 0,
           "Location": "Weston Town Center",
           "Organizer Instagram Profile": "https://www.instagram.com/omg_cycling/",
           "Last Checked At": "2026-12-10T15:13:41.000Z",
@@ -640,7 +639,8 @@
           "Status": "confirmed",
           "Ride Date": "2026-12-11",
           "Organizer": "OMG Cycling",
-          "Notes": "SUPERSEDED — OMG moved the Friday Recovery Ride to 7:00 AM for winter. Live record is recEh12UqKHT2y0Lb.\nThis record held the old 6:00 AM time. Hiding it via Status and Display on Site did not hold — the scraper reverted both on 2026-12-03 and it reappeared on the site as a duplicate. Name prefixed and Time cleared on 2026-12-08 to break the organizer + day + time match.\nIf OMG move back to 6:00 AM, expect the scraper to create a NEW record rather than revive this one. Do not restore this record."
+          "Notes": "SUPERSEDED — OMG moved the Friday Recovery Ride to 7:00 AM for winter. Live record is recEh12UqKHT2y0Lb.\nThis record held the old 6:00 AM time. Hiding it via Status and Display on Site did not hold — the scraper reverted both on 2026-12-03 and it reappeared on the site as a duplicate. Name prefixed and Time cleared on 2026-12-08 to break the organizer + day + time match.\nIf OMG move back to 6:00 AM, expect the scraper to create a NEW record rather than revive this one. Do not restore this record.",
+          "Display on Site": true
         },
         "site": {
           "time_min": null,
