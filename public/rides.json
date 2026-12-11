@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T20:27:17.861272+00:00",
+  "generated_at": "2026-12-11T14:20:21.654877+00:00",
   "rides": {
     "records": [
       {
@@ -428,8 +428,7 @@
           "Status": "confirmed",
           "Ride Date": "2026-12-11",
           "Address Note": "Weston Town Center — behind Bank of America",
-          "Organizer": "OMG Cycling",
-          "Notes": "Time back to 6:00 AM (confirmed by Sergio, 2026-12-10). The 7:00 AM below was the winter time from the Nov 27 story."
+          "Organizer": "OMG Cycling"
         },
         "site": {
           "time_min": 360,
@@ -1024,7 +1023,7 @@
         "fields": {
           "Ride Type": "weekly",
           "Display on Site": true,
-          "Time": "6:30 AM",
+          "Time": "7:00 AM",
           "Wind Speed": 7.4,
           "Rain Probability": 0,
           "Location": "Weston Town Center",
@@ -1036,15 +1035,15 @@
           "Ride Name": "Saturday Palomos 2.0",
           "Day of Week": "Saturday",
           "Status": "confirmed",
-          "Ride Date": "2026-11-28",
+          "Ride Date": "2026-12-12",
           "Address Note": "Weston Town Center — behind Graziano's",
           "Organizer": "OMG Cycling",
-          "Notes": "NEW START TIME: 6:30 AM (was 6:00 AM). NEW ROUTE for winter.\nStart: Weston Town Center, behind Graziano's\nControl pace: 23/25 mph\nRoute available on Garmin Connect. Source: OMG Cycling flyer, Dec 2026.",
+          "Notes": "SAT DEC 12 ONLY: starting at 7:00 AM because of the cold. Usual winter start is 6:30 AM.\nNEW ROUTE for winter.\nStart: Weston Town Center, behind Graziano's\nControl pace: 23/25 mph\nRoute available on Garmin Connect. Source: OMG Cycling flyer, Dec 2026.",
           "Is Primary Listing": true
         },
         "site": {
-          "time_min": 390,
-          "time_display": "6:30 AM",
+          "time_min": 420,
+          "time_display": "7:00 AM",
           "pace_label": "23–25 mph",
           "pace_groups": [
             "fast"
