@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T21:00:15.749883+00:00",
+  "generated_at": "2026-12-12T15:11:49.785086+00:00",
   "rides": {
     "records": [
       {
@@ -457,7 +457,7 @@
           "Rain Probability": 0,
           "Location": "Alex's Bicycle Pro Shop",
           "Organizer Instagram Profile": "https://www.instagram.com/alexbicycles/",
-          "Last Checked At": "2026-12-11T15:12:41.000Z",
+          "Last Checked At": "2026-12-12T15:11:37.000Z",
           "Weather Summary": "Dry (0% rain), winds 6 mph",
           "Ride Name": "Alex Bike Shop Ride",
           "Day of Week": "Saturday",
@@ -712,6 +712,9 @@
           "Status": "confirmed",
           "Ride Date": "2026-12-19",
           "Organizer": "MBO Ten Cycling",
+          "Weather Summary": "Dry (2% rain), light winds 10 mph",
+          "Rain Probability": 0.02,
+          "Wind Speed": 10.4,
           "Pace": "20-22 mph",
           "Distance": "62 miles",
           "Address Note": "1100 SW 2nd Ave, Miami FL 33130"
@@ -980,6 +983,78 @@
           "venue_detail": "Japan Inn inside Weston Town Center Plaza",
           "area": "Weston",
           "display_name": "Wild Hogs Thursday Ride"
+        }
+      },
+      {
+        "id": "reclwCtSCmTKJTaGj",
+        "createdTime": "2026-12-12T15:11:43.000Z",
+        "fields": {
+          "Ride Type": "special_event",
+          "Display on Site": true,
+          "Time": "05:50 AM",
+          "Wind Speed": 5.7,
+          "Rain Probability": 0,
+          "Location": "Alex Bike",
+          "Organizer Instagram Profile": "https://www.instagram.com/alexbicycles/",
+          "Last Checked At": "2026-12-12T15:11:37.000Z",
+          "Weather Summary": "Dry (0% rain), winds 6 mph",
+          "Ride Name": "Miami Gravel - Vamos a Rodar",
+          "Day of Week": "Sunday",
+          "Status": "confirmed",
+          "Ride Date": "2026-12-13",
+          "Organizer": "Alex's Bicycle Pro Shop",
+          "Distance": "110 mi"
+        },
+        "site": {
+          "time_min": 350,
+          "time_display": "5:50 AM",
+          "pace_label": "",
+          "pace_groups": [],
+          "pace_top": "unk",
+          "pace_nodrop": false,
+          "dist_display": "110 mi",
+          "venue": "Alex Bike",
+          "venue_detail": "",
+          "area": "Weston",
+          "display_name": "Miami Gravel - Vamos a Rodar"
+        }
+      },
+      {
+        "id": "recsWSRh3S7w3fiud",
+        "createdTime": "2026-12-12T15:11:42.000Z",
+        "fields": {
+          "Ride Type": "special_event",
+          "Display on Site": true,
+          "Time": "07:00 AM",
+          "Wind Speed": 5.0,
+          "Rain Probability": 0.0,
+          "Location": "Weston Town Center",
+          "Organizer Instagram Profile": "https://www.instagram.com/ride.84/",
+          "Last Checked At": "2026-12-12T15:11:37.000Z",
+          "Weather Summary": "Dry (0% rain), light winds 5 mph",
+          "Ride Name": "Halloween Ride presented by Shokz",
+          "Day of Week": "Saturday",
+          "Status": "confirmed",
+          "Ride Date": "2026-12-12",
+          "Organizer": "Alex's Bicycle Pro Shop",
+          "Pace": "23-25 mph",
+          "Distance": "42/52/62 mi (Full Ride)",
+          "Address Note": "1717 Bell Tower LN, Weston, FL"
+        },
+        "site": {
+          "time_min": 420,
+          "time_display": "7:00 AM",
+          "pace_label": "23–25 mph",
+          "pace_groups": [
+            "fast"
+          ],
+          "pace_top": "fast",
+          "pace_nodrop": false,
+          "dist_display": "42/52/62 mi (Full Ride) mi",
+          "venue": "Weston Town Center",
+          "venue_detail": "1717 Bell Tower LN, Weston, FL",
+          "area": "Weston",
+          "display_name": "Halloween Ride presented by Shokz"
         }
       },
       {
