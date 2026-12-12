@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T15:11:49.785086+00:00",
+  "generated_at": "2026-12-12T16:00:15.706142+00:00",
   "rides": {
     "records": [
       {
@@ -704,17 +704,17 @@
           "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "06:30 AM",
+          "Wind Speed": 10.4,
+          "Rain Probability": 0.02,
           "Location": "MBO Store",
           "Organizer Instagram Profile": "https://www.instagram.com/mbo_tencycling/",
           "Last Checked At": "2026-12-01T15:11:18.000Z",
+          "Weather Summary": "Dry (2% rain), light winds 10 mph",
           "Ride Name": "MBO Christmas Ride 2026",
           "Day of Week": "Saturday",
           "Status": "confirmed",
           "Ride Date": "2026-12-19",
           "Organizer": "MBO Ten Cycling",
-          "Weather Summary": "Dry (2% rain), light winds 10 mph",
-          "Rain Probability": 0.02,
-          "Wind Speed": 10.4,
           "Pace": "20-22 mph",
           "Distance": "62 miles",
           "Address Note": "1100 SW 2nd Ave, Miami FL 33130"
@@ -1026,8 +1026,8 @@
           "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "07:00 AM",
-          "Wind Speed": 5.0,
-          "Rain Probability": 0.0,
+          "Wind Speed": 5,
+          "Rain Probability": 0,
           "Location": "Weston Town Center",
           "Organizer Instagram Profile": "https://www.instagram.com/ride.84/",
           "Last Checked At": "2026-12-12T15:11:37.000Z",
