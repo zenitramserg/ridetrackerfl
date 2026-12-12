@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T16:00:15.706142+00:00",
+  "generated_at": "2026-12-12T17:12:38.777815+00:00",
   "rides": {
     "records": [
       {
@@ -1017,44 +1017,6 @@
           "venue_detail": "",
           "area": "Weston",
           "display_name": "Miami Gravel - Vamos a Rodar"
-        }
-      },
-      {
-        "id": "recsWSRh3S7w3fiud",
-        "createdTime": "2026-12-12T15:11:42.000Z",
-        "fields": {
-          "Ride Type": "special_event",
-          "Display on Site": true,
-          "Time": "07:00 AM",
-          "Wind Speed": 5,
-          "Rain Probability": 0,
-          "Location": "Weston Town Center",
-          "Organizer Instagram Profile": "https://www.instagram.com/ride.84/",
-          "Last Checked At": "2026-12-12T15:11:37.000Z",
-          "Weather Summary": "Dry (0% rain), light winds 5 mph",
-          "Ride Name": "Halloween Ride presented by Shokz",
-          "Day of Week": "Saturday",
-          "Status": "confirmed",
-          "Ride Date": "2026-12-12",
-          "Organizer": "Alex's Bicycle Pro Shop",
-          "Pace": "23-25 mph",
-          "Distance": "42/52/62 mi (Full Ride)",
-          "Address Note": "1717 Bell Tower LN, Weston, FL"
-        },
-        "site": {
-          "time_min": 420,
-          "time_display": "7:00 AM",
-          "pace_label": "23–25 mph",
-          "pace_groups": [
-            "fast"
-          ],
-          "pace_top": "fast",
-          "pace_nodrop": false,
-          "dist_display": "42/52/62 mi (Full Ride) mi",
-          "venue": "Weston Town Center",
-          "venue_detail": "1717 Bell Tower LN, Weston, FL",
-          "area": "Weston",
-          "display_name": "Halloween Ride presented by Shokz"
         }
       },
       {
