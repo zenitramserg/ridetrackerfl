@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T17:12:38.777815+00:00",
+  "generated_at": "2026-12-12T17:22:30.895410+00:00",
   "rides": {
     "records": [
       {
@@ -148,39 +148,6 @@
           "venue_detail": "",
           "area": "Weston",
           "display_name": "Team Galiz Sunday Recovery Ride to Miramar"
-        }
-      },
-      {
-        "id": "rec8YYjpvZnZfiDvL",
-        "createdTime": "2026-12-05T15:15:14.000Z",
-        "fields": {
-          "Ride Type": "special_event",
-          "Display on Site": true,
-          "Time": "7:30 AM",
-          "Wind Speed": 12.9,
-          "Rain Probability": 0,
-          "Location": "The Ranch",
-          "Last Checked At": "2026-12-05T15:15:09.000Z",
-          "Weather Summary": "Dry (0% rain), moderate winds 13 mph",
-          "Ride Name": "The Ranch Ride Experience - Year End Edition",
-          "Day of Week": "Sunday",
-          "Status": "confirmed",
-          "Ride Date": "2026-12-13",
-          "Organizer": "Team Recovery Weston",
-          "Address Note": "Lehigh Acres, FL"
-        },
-        "site": {
-          "time_min": 450,
-          "time_display": "7:30 AM",
-          "pace_label": "",
-          "pace_groups": [],
-          "pace_top": "unk",
-          "pace_nodrop": false,
-          "dist_display": "",
-          "venue": "The Ranch",
-          "venue_detail": "Lehigh Acres, FL",
-          "area": "Weston",
-          "display_name": "The Ranch Ride Experience - Year End Edition"
         }
       },
       {
