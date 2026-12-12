@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T17:22:30.895410+00:00",
+  "generated_at": "2026-12-12T17:24:43.014425+00:00",
   "rides": {
     "records": [
       {
@@ -196,7 +196,7 @@
           "Time": "07:30 AM",
           "Wind Speed": 5.1,
           "Rain Probability": 0.25,
-          "Location": "McCoy Community Park",
+          "Location": "McCoy Community Park, Orlando, FL",
           "Organizer Instagram Profile": "https://www.instagram.com/mbo_tencycling/",
           "Last Checked At": "2026-12-09T15:11:13.000Z",
           "Weather Summary": "Dry (25% rain), winds 5 mph",
@@ -204,7 +204,8 @@
           "Day of Week": "Sunday",
           "Status": "confirmed",
           "Ride Date": "2026-12-20",
-          "Organizer": "MBO Ten Cycling"
+          "Organizer": "MBO Ten Cycling",
+          "Notes": "⚠️ OUT OF AREA: this ride is in Orlando, about 3 hours north of Weston."
         },
         "site": {
           "time_min": 450,
@@ -215,7 +216,7 @@
           "pace_nodrop": false,
           "dist_display": "",
           "venue": "McCoy Community Park",
-          "venue_detail": "",
+          "venue_detail": "Orlando, FL",
           "area": "Weston",
           "display_name": "Christmas Social Ride"
         }
