@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T17:24:43.014425+00:00",
+  "generated_at": "2026-12-13T15:13:15.936769+00:00",
   "rides": {
     "records": [
       {
@@ -194,12 +194,12 @@
           "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "07:30 AM",
-          "Wind Speed": 5.1,
-          "Rain Probability": 0.25,
+          "Wind Speed": 13.5,
+          "Rain Probability": 0.12,
           "Location": "McCoy Community Park, Orlando, FL",
           "Organizer Instagram Profile": "https://www.instagram.com/mbo_tencycling/",
           "Last Checked At": "2026-12-09T15:11:13.000Z",
-          "Weather Summary": "Dry (25% rain), winds 5 mph",
+          "Weather Summary": "Dry (12% rain), moderate winds 14 mph",
           "Ride Name": "Christmas Social Ride",
           "Day of Week": "Sunday",
           "Status": "confirmed",
@@ -557,43 +557,6 @@
         }
       },
       {
-        "id": "recO1ohSg2chkj7Cn",
-        "createdTime": "2026-12-09T17:18:46.000Z",
-        "fields": {
-          "Ride Type": "special_event",
-          "Display on Site": true,
-          "Time": "7:00 AM",
-          "Wind Speed": 6.2,
-          "Rain Probability": 0,
-          "Location": "Markham Park — South Boat Ramp",
-          "Organizer Instagram Profile": "https://www.instagram.com/teamgaliz/",
-          "Weather Summary": "Dry (0% rain), light winds 6 mph",
-          "Pace": "Social",
-          "Distance": "50",
-          "Ride Name": "Team Galiz Holiday Parrillada Ride",
-          "Day of Week": "Saturday",
-          "Status": "confirmed",
-          "Ride Date": "2026-12-12",
-          "Organizer": "Team Galiz",
-          "Notes": "Holiday Parrillada — Team Galiz year-end social ride and barbecue.\nPedals up 7:00 AM from Markham Park, South Boat Ramp.\n50-mile social ride. SAG car on route.\nMusic and soft drinks after the ride. BYOB.\n$25 donation — Zelle to Admin1@teamgaliz.com\nDetails from the Team Galiz flyer, Dec 2026."
-        },
-        "site": {
-          "time_min": 420,
-          "time_display": "7:00 AM",
-          "pace_label": "No-drop",
-          "pace_groups": [
-            "soc"
-          ],
-          "pace_top": "soc",
-          "pace_nodrop": false,
-          "dist_display": "50 mi",
-          "venue": "Markham Park",
-          "venue_detail": "South Boat Ramp",
-          "area": "Weston",
-          "display_name": "Team Galiz Holiday Parrillada Ride"
-        }
-      },
-      {
         "id": "recOBO7IsIYbPmgzB",
         "createdTime": "2026-05-27T22:03:30.000Z",
         "fields": {
@@ -672,12 +635,12 @@
           "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "06:30 AM",
-          "Wind Speed": 10.4,
-          "Rain Probability": 0.02,
+          "Wind Speed": 6.5,
+          "Rain Probability": 0.04,
           "Location": "MBO Store",
           "Organizer Instagram Profile": "https://www.instagram.com/mbo_tencycling/",
-          "Last Checked At": "2026-12-01T15:11:18.000Z",
-          "Weather Summary": "Dry (2% rain), light winds 10 mph",
+          "Last Checked At": "2026-12-13T15:13:04.000Z",
+          "Weather Summary": "Dry (4% rain), light winds 6 mph",
           "Ride Name": "MBO Christmas Ride 2026",
           "Day of Week": "Saturday",
           "Status": "confirmed",
@@ -985,6 +948,39 @@
           "venue_detail": "",
           "area": "Weston",
           "display_name": "Miami Gravel - Vamos a Rodar"
+        }
+      },
+      {
+        "id": "recuQO0QmjgXn34wD",
+        "createdTime": "2026-12-13T15:13:09.000Z",
+        "fields": {
+          "Ride Type": "special_event",
+          "Display on Site": true,
+          "Time": "7:30 AM",
+          "Wind Speed": 13.5,
+          "Rain Probability": 0.12,
+          "Location": "McCoy Community Park",
+          "Organizer Instagram Profile": "https://www.instagram.com/mbo_tencycling/",
+          "Last Checked At": "2026-12-13T15:13:04.000Z",
+          "Weather Summary": "Dry (12% rain), winds 14 mph",
+          "Ride Name": "Social Ride - Orlando Florida",
+          "Day of Week": "Sunday",
+          "Status": "confirmed",
+          "Ride Date": "2026-12-20",
+          "Organizer": "MBO Ten Cycling"
+        },
+        "site": {
+          "time_min": 450,
+          "time_display": "7:30 AM",
+          "pace_label": "",
+          "pace_groups": [],
+          "pace_top": "unk",
+          "pace_nodrop": false,
+          "dist_display": "",
+          "venue": "McCoy Community Park",
+          "venue_detail": "",
+          "area": "Weston",
+          "display_name": "Social Ride - Orlando Florida"
         }
       },
       {
