@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T10:24:10.387851+00:00",
+  "generated_at": "2026-12-14T13:40:38.293728+00:00",
   "rides": {
     "records": [
       {
@@ -917,40 +917,6 @@
         }
       },
       {
-        "id": "reclwCtSCmTKJTaGj",
-        "createdTime": "2026-12-12T15:11:43.000Z",
-        "fields": {
-          "Ride Type": "special_event",
-          "Display on Site": true,
-          "Time": "05:50 AM",
-          "Wind Speed": 5.7,
-          "Rain Probability": 0,
-          "Location": "Alex Bike",
-          "Organizer Instagram Profile": "https://www.instagram.com/alexbicycles/",
-          "Last Checked At": "2026-12-12T15:11:37.000Z",
-          "Weather Summary": "Dry (0% rain), winds 6 mph",
-          "Ride Name": "Miami Gravel - Vamos a Rodar",
-          "Day of Week": "Sunday",
-          "Status": "confirmed",
-          "Ride Date": "2026-12-13",
-          "Organizer": "Alex's Bicycle Pro Shop",
-          "Distance": "110 mi"
-        },
-        "site": {
-          "time_min": 350,
-          "time_display": "5:50 AM",
-          "pace_label": "",
-          "pace_groups": [],
-          "pace_top": "unk",
-          "pace_nodrop": false,
-          "dist_display": "110 mi",
-          "venue": "Alex Bike",
-          "venue_detail": "",
-          "area": "Weston",
-          "display_name": "Miami Gravel - Vamos a Rodar"
-        }
-      },
-      {
         "id": "recuQO0QmjgXn34wD",
         "createdTime": "2026-12-13T15:13:09.000Z",
         "fields": {
@@ -1024,27 +990,27 @@
         "fields": {
           "Ride Type": "weekly",
           "Display on Site": true,
-          "Time": "7:00 AM",
-          "Wind Speed": 7.4,
-          "Rain Probability": 0,
+          "Time": "6:30 AM",
+          "Wind Speed": 5.4,
+          "Rain Probability": 0.08,
           "Location": "Weston Town Center",
           "Organizer Instagram Profile": "https://www.instagram.com/omg_cycling/",
           "Last Checked At": "2026-12-04T17:00:00.000Z",
-          "Weather Summary": "Dry (0% rain), winds 7 mph",
+          "Weather Summary": "Dry (8% rain), light winds 5 mph",
           "Pace": "23-25mph",
           "Distance": "42/52/62",
           "Ride Name": "Saturday Palomos 2.0",
           "Day of Week": "Saturday",
           "Status": "confirmed",
-          "Ride Date": "2026-12-12",
+          "Ride Date": "2026-12-19",
           "Address Note": "Weston Town Center — behind Graziano's",
           "Organizer": "OMG Cycling",
-          "Notes": "SAT DEC 12 ONLY: starting at 7:00 AM because of the cold. Usual winter start is 6:30 AM.\nNEW ROUTE for winter.\nStart: Weston Town Center, behind Graziano's\nControl pace: 23/25 mph\nRoute available on Garmin Connect. Source: OMG Cycling flyer, Dec 2026.",
+          "Notes": "NEW START TIME: 6:30 AM (was 6:00 AM). NEW ROUTE for winter.\nStart: Weston Town Center, behind Graziano's\nControl pace: 23/25 mph\nRoute available on Garmin Connect. Source: OMG Cycling flyer, Dec 2026.",
           "Is Primary Listing": true
         },
         "site": {
-          "time_min": 420,
-          "time_display": "7:00 AM",
+          "time_min": 390,
+          "time_display": "6:30 AM",
           "pace_label": "23–25 mph",
           "pace_groups": [
             "fast"
