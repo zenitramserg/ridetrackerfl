@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T13:40:38.293728+00:00",
+  "generated_at": "2026-12-14T14:00:16.963193+00:00",
   "rides": {
     "records": [
       {
@@ -914,39 +914,6 @@
           "venue_detail": "Japan Inn inside Weston Town Center Plaza",
           "area": "Weston",
           "display_name": "Wild Hogs Thursday Ride"
-        }
-      },
-      {
-        "id": "recuQO0QmjgXn34wD",
-        "createdTime": "2026-12-13T15:13:09.000Z",
-        "fields": {
-          "Ride Type": "special_event",
-          "Display on Site": true,
-          "Time": "7:30 AM",
-          "Wind Speed": 13.5,
-          "Rain Probability": 0.12,
-          "Location": "McCoy Community Park",
-          "Organizer Instagram Profile": "https://www.instagram.com/mbo_tencycling/",
-          "Last Checked At": "2026-12-13T15:13:04.000Z",
-          "Weather Summary": "Dry (12% rain), winds 14 mph",
-          "Ride Name": "Social Ride - Orlando Florida",
-          "Day of Week": "Sunday",
-          "Status": "confirmed",
-          "Ride Date": "2026-12-20",
-          "Organizer": "MBO Ten Cycling"
-        },
-        "site": {
-          "time_min": 450,
-          "time_display": "7:30 AM",
-          "pace_label": "",
-          "pace_groups": [],
-          "pace_top": "unk",
-          "pace_nodrop": false,
-          "dist_display": "",
-          "venue": "McCoy Community Park",
-          "venue_detail": "",
-          "area": "Weston",
-          "display_name": "Social Ride - Orlando Florida"
         }
       },
       {
