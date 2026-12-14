@@ -1,6 +1,6 @@
 # RideTrackerFL Roadmap
 
-_Last updated: 2026-12-10_
+_Last updated: 2026-12-12_
 
 ## Where things stand
 
@@ -44,6 +44,41 @@ _Last updated: 2026-12-10_
   went May 23 → Nov 7 → Dec 19). That entry (ride_id 9ea49ec8) now links to the real
   MBO Christmas Ride record, recT5veSUL9DbqemQ. Previous S3 version for rollback:
   `5arqIlcBXVyvxQfEPQ_8EKOFMP3WaqvV`.
+- **MBO Ride Friday (rec1n94BxKg0cQOBl) removed**, 2026-12-10. It was a one-off Black
+  Friday story ("MBO RIDE TOMORROW 6:15 AM") filed as a weekly ride. Hidden, Display off,
+  NO AUTO-RESTORE.
+- **Saturday Palomos 2.0 (recwsRk8IafsKiFac) set to 7:00 AM for Sat Dec 12 only**, because
+  of the cold. Reverted 2026-12-14: back to 6:30 AM, date Dec 19, original notes line
+  restored, TEMPORARY internal note removed.
+- **Duplicate "Halloween Ride presented by Shokz" (recsWSRh3S7w3fiud) hidden**, 2026-12-12.
+  The Dec 12 scan saved OMG's Palomos 7:00 AM story as a new record, with a stale
+  Halloween title and the wrong organizer (Alex's). Root cause not yet investigated; likely
+  a match to an old state-DB entry whose longer title won in `_merge_rides`, then a new
+  record was created because the entry had no live Airtable link.
+- **The Ranch Ride Experience – Year End Edition (rec8YYjpvZnZfiDvL) removed** at Sergio's
+  request, 2026-12-12. Hidden, Display off, NO AUTO-RESTORE. Check in the next scan that it
+  did not come back (scan sightings reset Status to `confirmed`).
+- **MBO Christmas Social Ride, Sun Dec 20 (recAZb7vUaCLGeWWL) flagged as Orlando**,
+  2026-12-12. Kept on the site. Location is now "McCoy Community Park, Orlando, FL" and the
+  public note starts with "⚠️ OUT OF AREA". The scan does not overwrite Location or Notes.
+  The Dec 13 scan created a duplicate of it (recuQO0QmjgXn34wD), hidden 2026-12-14.
+
+## Working notes (things easy to get wrong)
+
+- **Notes are public.** The site shows everything in Notes before the first `---` line, and
+  parses Address / Pace / Distance from that part. Internal notes go after a `---`.
+- **To keep a ride off the site**: Status hidden + Display on Site off + "NO AUTO-RESTORE"
+  in Notes. Without the marker, the laptop sync's auto-restore can bring back a hidden weekly
+  ride when an expired special shares its (Organizer, Day of Week). The scan can also revive
+  hidden records (see backlog). "SUPERSEDED" is not a marker.
+- **There is no out-of-area badge** on the site; the public note is the flag.
+- **After any Airtable edit**, run the laptop sync so the site updates right away:
+  `set -a && . config/secrets.env && set +a && /opt/homebrew/bin/python3.12 -m pipeline.sync_to_site --org-cache-hours 12`
+- **Weather on weekly ride cards** can be from an older date; only rides whose Ride Date is
+  the coming day have a current forecast.
+- **AWS sign-in** expires every 1–2 days; run `aws login` before checking scan logs or spend.
+- **State DB edits**: `s3://ridetrackerfl-state-624005844966/state/rides_database.json` is
+  versioned; note the previous version ID before editing, for rollback.
 
 ## Critical path: Android and iOS apps
 
@@ -114,6 +149,18 @@ Savings to revisit:
   (confirmed by Sergio). Live record recEh12UqKHT2y0Lb set to 6:00 AM / Dec 11, and the
   state-DB entry 8d4ed29d re-linked to it from the SUPERSEDED record. Previous S3 version
   for rollback: `EmmmEU3ztLxisel.7eYRbgwuYFOWLkkm`.
+- **Dedup misses leading-zero times** (high priority): `_normalize_key` turns "07:30 AM" into
+  "0730 am" and "7:30 AM" into "730 am", so the identity and recurring keys in
+  `deduplicator.py` don't match the same ride when one post writes the zero. Likely cause of
+  the Dec 13 duplicate "Social Ride - Orlando Florida" (recuQO0QmjgXn34wD, hidden 2026-12-14;
+  the real record is recAZb7vUaCLGeWWL). Fix: normalize times with `_normalize_time` from
+  airtable_writer before building keys.
+- **Scan titles from stale entries**: the Dec 12 "Halloween Ride" duplicate (see above).
+  Find which state-DB entry the Palomos story matched and why a new record was created.
+- **No-op Netlify deploys after each scan**: the scan and the laptop sync write
+  `rides.json` with different field order and number formats (5.0 vs 5), so the first
+  laptop sync after a scan pushes a commit with no real change (seen 2026-12-12 11:00).
+  Each costs 15 Netlify credits. Fix: compare parsed data, or serialize the same way.
 - **Stale state-DB entries**: an FP Bike Shop ride ("Weston Cyclists Get Active", ride_id
   53fa06e0) is filed under MBO Ten Cycling with a dead Airtable link, so it shows up in
   report "moved or retimed?" warnings.
