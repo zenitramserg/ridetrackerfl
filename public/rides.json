@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T14:00:16.963193+00:00",
+  "generated_at": "2026-12-14T15:00:06.837140+00:00",
   "rides": {
     "records": [
       {
@@ -194,12 +194,12 @@
           "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "07:30 AM",
-          "Wind Speed": 13.5,
-          "Rain Probability": 0.12,
+          "Wind Speed": 12.6,
+          "Rain Probability": 0.16,
           "Location": "McCoy Community Park, Orlando, FL",
           "Organizer Instagram Profile": "https://www.instagram.com/mbo_tencycling/",
           "Last Checked At": "2026-12-09T15:11:13.000Z",
-          "Weather Summary": "Dry (12% rain), moderate winds 14 mph",
+          "Weather Summary": "Dry (16% rain), moderate winds 13 mph",
           "Ride Name": "Christmas Social Ride",
           "Day of Week": "Sunday",
           "Status": "confirmed",
