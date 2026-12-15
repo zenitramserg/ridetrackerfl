@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T15:00:10.335673+00:00",
+  "generated_at": "2026-12-15T15:11:43.028758+00:00",
   "rides": {
     "records": [
       {
@@ -194,7 +194,7 @@
           "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "07:30 AM",
-          "Wind Speed": 15.0,
+          "Wind Speed": 15,
           "Rain Probability": 0.02,
           "Location": "McCoy Community Park, Orlando, FL",
           "Organizer Instagram Profile": "https://www.instagram.com/mbo_tencycling/",
@@ -232,7 +232,7 @@
           "Rain Probability": 0.1,
           "Location": "Griffin & Flamingo",
           "Organizer Instagram Profile": "https://www.instagram.com/teamgaliz/",
-          "Last Checked At": "2026-12-14T15:12:40.000Z",
+          "Last Checked At": "2026-12-15T15:11:33.000Z",
           "Weather Summary": "Dry (10% rain), light winds 5 mph",
           "Ride Name": "Awareness & Fundraising Ride in Memory of Jonathan",
           "Day of Week": "Saturday",
@@ -707,12 +707,12 @@
           "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "06:30 AM",
-          "Wind Speed": 3.5,
+          "Wind Speed": 6.7,
           "Rain Probability": 0.1,
           "Location": "MBO Store",
           "Organizer Instagram Profile": "https://www.instagram.com/mbo_tencycling/",
           "Last Checked At": "2026-12-14T15:12:40.000Z",
-          "Weather Summary": "Dry (10% rain), light winds 4 mph",
+          "Weather Summary": "Dry (10% rain), winds 7 mph",
           "Ride Name": "MBO Christmas Ride 2026",
           "Day of Week": "Saturday",
           "Status": "confirmed",
