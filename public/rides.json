@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T15:12:53.516055+00:00",
+  "generated_at": "2026-12-15T01:49:43.629605+00:00",
   "rides": {
     "records": [
       {
@@ -194,12 +194,12 @@
           "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "07:30 AM",
-          "Wind Speed": 12.6,
-          "Rain Probability": 0.16,
+          "Wind Speed": 14.5,
+          "Rain Probability": 0.13,
           "Location": "McCoy Community Park, Orlando, FL",
           "Organizer Instagram Profile": "https://www.instagram.com/mbo_tencycling/",
           "Last Checked At": "2026-12-09T15:11:13.000Z",
-          "Weather Summary": "Dry (16% rain), moderate winds 13 mph",
+          "Weather Summary": "Dry (13% rain), moderate winds 14 mph",
           "Ride Name": "Christmas Social Ride",
           "Day of Week": "Sunday",
           "Status": "confirmed",
@@ -231,14 +231,14 @@
           "Wind Speed": 5.6,
           "Rain Probability": 0.07,
           "Location": "Griffin & Flamingo",
-          "Organizer Instagram Profile": "https://www.instagram.com/alexbicycles/",
+          "Organizer Instagram Profile": "https://www.instagram.com/teamgaliz/",
           "Last Checked At": "2026-12-14T15:12:40.000Z",
           "Weather Summary": "Dry (7% rain), winds 6 mph",
           "Ride Name": "Awareness & Fundraising Ride in Memory of Jonathan",
           "Day of Week": "Saturday",
           "Status": "confirmed",
           "Ride Date": "2026-12-19",
-          "Organizer": "Alex's Bicycle Pro Shop",
+          "Organizer": "Team Galiz",
           "Distance": "58 mi (Group A) / 51 mi (Group B)"
         },
         "site": {
