@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T10:00:08.677608+00:00",
+  "generated_at": "2026-12-17T14:01:21.495272+00:00",
   "rides": {
     "records": [
       {
@@ -384,7 +384,7 @@
           "Time": "6:00 PM",
           "Wind Speed": 3.5,
           "Rain Probability": 0.01,
-          "Location": "MBO Brickell",
+          "Location": "MBO Brickell, 1100 SW 2nd St, Miami, FL",
           "Organizer Instagram Profile": "https://www.instagram.com/mbo_tencycling/",
           "Last Checked At": "2026-12-03T15:10:08.000Z",
           "Weather Summary": "Dry (1% rain), winds 4 mph",
@@ -393,6 +393,7 @@
           "Status": "confirmed",
           "Ride Date": "2026-12-03",
           "Organizer": "MBO Ten Cycling",
+          "Notes": "⚠️ OUT OF AREA: this ride is in Miami (Brickell), about 40 minutes from Weston.",
           "Pace": "Tempo+",
           "Address Note": "1100 SW 2nd St, Miami, FL"
         },
@@ -406,7 +407,7 @@
           "dist_display": "",
           "venue": "MBO Brickell",
           "venue_detail": "1100 SW 2nd St, Miami, FL",
-          "area": "Weston",
+          "area": "Miami",
           "display_name": "Thirsty Thursday Group Ride"
         }
       },
@@ -419,7 +420,7 @@
           "Time": "7:00 AM",
           "Wind Speed": 12.3,
           "Rain Probability": 0.19,
-          "Location": "Stillwaters Tavern",
+          "Location": "Stillwaters Tavern, Land O' Lakes, FL",
           "Organizer Instagram Profile": "https://www.instagram.com/mbo_tencycling/",
           "Last Checked At": "2026-12-14T15:12:40.000Z",
           "Weather Summary": "Dry (19% rain), moderate winds 12 mph",
@@ -428,6 +429,7 @@
           "Status": "confirmed",
           "Ride Date": "2026-12-19",
           "Organizer": "MBO Ten Cycling",
+          "Notes": "⚠️ OUT OF AREA: this ride is in the Tampa Bay area (Land O' Lakes), about 4 hours from Weston.",
           "Pace": "18-20 mph",
           "Distance": "25 mi",
           "Address Note": "16729 Focus Loop, Land O Lakes, FL"
@@ -443,7 +445,7 @@
           "pace_nodrop": false,
           "dist_display": "25 mi",
           "venue": "Stillwaters Tavern",
-          "venue_detail": "16729 Focus Loop, Land O Lakes, FL",
+          "venue_detail": "Land O' Lakes, FL · 16729 Focus Loop, Land O Lakes, FL",
           "area": "Weston",
           "display_name": "Tampa Bay Cycle Sisters Girls Group Ride"
         }
