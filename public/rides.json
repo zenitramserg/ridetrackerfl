@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T14:01:21.495272+00:00",
+  "generated_at": "2026-12-17T15:10:42.940649+00:00",
   "rides": {
     "records": [
       {
@@ -44,12 +44,12 @@
           "Ride Type": "weekly",
           "Display on Site": true,
           "Time": "06:00 AM",
-          "Wind Speed": 12.8,
-          "Rain Probability": 0.06,
+          "Wind Speed": 4.5,
+          "Rain Probability": 0.01,
           "Location": "Weston Town Center",
           "Organizer Instagram Profile": "https://www.instagram.com/omg_cycling/",
           "Last Checked At": "2026-12-16T15:11:28.000Z",
-          "Weather Summary": "Dry (6% rain), moderate winds 13 mph",
+          "Weather Summary": "Dry (1% rain), winds 4 mph",
           "Pace": "22/23 mph",
           "Distance": "30",
           "Ride Name": "Wednesday Favorite Ride",
@@ -709,12 +709,12 @@
           "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "06:30 AM",
-          "Wind Speed": 9.1,
+          "Wind Speed": 9.6,
           "Rain Probability": 0.19,
           "Location": "MBO Store",
           "Organizer Instagram Profile": "https://www.instagram.com/mbo_tencycling/",
-          "Last Checked At": "2026-12-14T15:12:40.000Z",
-          "Weather Summary": "Dry (19% rain), light winds 9 mph",
+          "Last Checked At": "2026-12-17T15:10:32.000Z",
+          "Weather Summary": "Dry (19% rain), light winds 10 mph",
           "Ride Name": "MBO Christmas Ride 2026",
           "Day of Week": "Saturday",
           "Status": "confirmed",
