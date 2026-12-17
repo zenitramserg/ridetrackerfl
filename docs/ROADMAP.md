@@ -1,6 +1,6 @@
 # RideTrackerFL Roadmap
 
-_Last updated: 2026-12-12_
+_Last updated: 2026-12-17_
 
 ## Where things stand
 
@@ -17,8 +17,8 @@ _Last updated: 2026-12-12_
   site itself, so the site stays fresh even when the Mac is asleep. Runs the `:latest`
   image in ECR `ridetrackerfl`. Sends a detailed email report (NEW / CHECK / REJECTED /
   RE-CONFIRMED, with Airtable links) through SNS.
-- **Story limits**: omg_cycling is at 60 slides; alexbicycles, teamrecoveryweston and
-  mbo_tencycling at 40; all others at 24 (`config/accounts.json`).
+- **Story limits**: omg_cycling and teamgaliz are at 60 slides; alexbicycles,
+  teamrecoveryweston and mbo_tencycling at 40; all others at 24 (`config/accounts.json`).
 
 ## Recently done (Nov 2026)
 
@@ -62,6 +62,14 @@ _Last updated: 2026-12-12_
   2026-12-12. Kept on the site. Location is now "McCoy Community Park, Orlando, FL" and the
   public note starts with "⚠️ OUT OF AREA". The scan does not overwrite Location or Notes.
   The Dec 13 scan created a duplicate of it (recuQO0QmjgXn34wD), hidden 2026-12-14.
+
+- **@teamgaliz added to the scan (69225d4)**, 2026-12-17. Team Galiz was an Active organizer
+  in Airtable (recjydED9HXzc7H6Q) and showed in the site's organizer list, but the handle was
+  never in `config/accounts.json`, so its stories were never scanned. Started at 60 slides
+  rather than the 24 default, since its posting volume is unmeasured. Image built and pushed
+  to ECR `:latest` the same morning (digest `sha256:ff57aa24`), in time for the 10:00 ET run.
+  The previous `:latest` was from Nov 20, but no `pipeline/` code changed in between, so this
+  push shipped only the config change.
 
 ## Working notes (things easy to get wrong)
 
