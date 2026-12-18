@@ -1,6 +1,6 @@
 # RideTrackerFL Roadmap
 
-_Last updated: 2026-12-17_
+_Last updated: 2026-12-18_
 
 ## Where things stand
 
@@ -90,7 +90,15 @@ _Last updated: 2026-12-17_
 
 ## Critical path: Android and iOS apps
 
-Nothing has been built yet: no accounts, privacy page, wrapper project or store assets.
+**The native capability is now built** (e983bde, 2026-12-18): save a ride, a "My Rides"
+view, and OS-scheduled ride reminders via Capacitor LocalNotifications, with a 15/30/60/120
+minute lead time. This is what answers App Store guideline 4.2.2, which names "web
+clippings, content aggregators, or a collection of links" — RideTrackerFL is an aggregator,
+so a wrapper with no native feature is the textbook rejection. Reminders are local-only:
+no server, no APNs, no device tokens, and they fire offline. On the web the plugin is
+absent and the panel says reminders are delivered by the app.
+
+Still to build: developer accounts, privacy page, the Capacitor/TWA shells and store assets.
 
 1. **Open the Google Play developer account** ($25, plus identity verification). *Owner: Sergio.* Longest wait.
 2. **Privacy policy page** on the site. Required by both stores, because GA4 is live. *Owner: Claude.*
@@ -108,7 +116,11 @@ Nothing has been built yet: no accounts, privacy page, wrapper project or store 
 **iOS** runs alongside Android, off the critical path:
 - Apple Developer account: $99/yr, 1–2 days to verify.
 - Capacitor shell.
-- **Ride-reminder push notifications.** This is a genuinely native feature, needed to clear App Store guideline 4.2.2, which rejects content aggregators.
+- ~~**Ride-reminder notifications.**~~ Built 2026-12-18 in the web layer (e983bde); it needs
+  the Capacitor shell plus `@capacitor/local-notifications` to actually fire. Remote push
+  (new or cancelled rides, pushed from the daily scan) was deliberately deferred to after
+  launch — it needs APNs, a token store and a send path, and local reminders clear 4.2 on
+  their own.
 - Budget for one rejection. Target: mid-to-late December.
 
 **Open decision:** Android first (recommended), or both in parallel?
