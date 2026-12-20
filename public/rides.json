@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T15:11:18.079396+00:00",
+  "generated_at": "2026-12-20T15:11:50.495465+00:00",
   "rides": {
     "records": [
       {
@@ -194,12 +194,12 @@
           "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "07:30 AM",
-          "Wind Speed": 8.9,
-          "Rain Probability": 0,
+          "Wind Speed": 4.5,
+          "Rain Probability": 0.0,
           "Location": "McCoy Community Park, Orlando, FL",
           "Organizer Instagram Profile": "https://www.instagram.com/mbo_tencycling/",
-          "Last Checked At": "2026-12-09T15:11:13.000Z",
-          "Weather Summary": "Dry (0% rain), light winds 9 mph",
+          "Last Checked At": "2026-12-20T15:11:33.000Z",
+          "Weather Summary": "Dry (0% rain), light winds 4 mph",
           "Ride Name": "Christmas Social Ride",
           "Day of Week": "Sunday",
           "Status": "confirmed",
@@ -219,40 +219,6 @@
           "venue_detail": "Orlando, FL",
           "area": "Weston",
           "display_name": "Christmas Social Ride"
-        }
-      },
-      {
-        "id": "recAw1tgFQIPE7Q5H",
-        "createdTime": "2026-12-14T15:12:46.000Z",
-        "fields": {
-          "Ride Type": "special_event",
-          "Display on Site": true,
-          "Time": "07:00 AM",
-          "Wind Speed": 13.8,
-          "Rain Probability": 0.01,
-          "Location": "Griffin & Flamingo",
-          "Organizer Instagram Profile": "https://www.instagram.com/teamgaliz/",
-          "Last Checked At": "2026-12-15T15:11:33.000Z",
-          "Weather Summary": "Dry (1% rain), moderate winds 14 mph",
-          "Ride Name": "Awareness & Fundraising Ride in Memory of Jonathan",
-          "Day of Week": "Saturday",
-          "Status": "confirmed",
-          "Ride Date": "2026-12-19",
-          "Organizer": "Team Galiz",
-          "Distance": "58 mi (Group A) / 51 mi (Group B)"
-        },
-        "site": {
-          "time_min": 420,
-          "time_display": "7:00 AM",
-          "pace_label": "",
-          "pace_groups": [],
-          "pace_top": "unk",
-          "pace_nodrop": false,
-          "dist_display": "58 mi (Group A)/51 mi (Group B) mi",
-          "venue": "Griffin & Flamingo",
-          "venue_detail": "",
-          "area": "Weston",
-          "display_name": "Awareness & Fundraising Ride in Memory of Jonathan"
         }
       },
       {
@@ -409,45 +375,6 @@
           "venue_detail": "1100 SW 2nd St, Miami, FL",
           "area": "Miami",
           "display_name": "Thirsty Thursday Group Ride"
-        }
-      },
-      {
-        "id": "recEV5aCo2XSYilhd",
-        "createdTime": "2026-12-14T15:12:47.000Z",
-        "fields": {
-          "Ride Type": "special_event",
-          "Display on Site": true,
-          "Time": "7:00 AM",
-          "Wind Speed": 13.8,
-          "Rain Probability": 0.01,
-          "Location": "Stillwaters Tavern, Land O' Lakes, FL",
-          "Organizer Instagram Profile": "https://www.instagram.com/mbo_tencycling/",
-          "Last Checked At": "2026-12-14T15:12:40.000Z",
-          "Weather Summary": "Dry (1% rain), moderate winds 14 mph",
-          "Ride Name": "Tampa Bay Cycle Sisters Girls Group Ride",
-          "Day of Week": "Saturday",
-          "Status": "confirmed",
-          "Ride Date": "2026-12-19",
-          "Organizer": "MBO Ten Cycling",
-          "Notes": "⚠️ OUT OF AREA: this ride is in the Tampa Bay area (Land O' Lakes), about 4 hours from Weston.",
-          "Pace": "18-20 mph",
-          "Distance": "25 mi",
-          "Address Note": "16729 Focus Loop, Land O Lakes, FL"
-        },
-        "site": {
-          "time_min": 420,
-          "time_display": "7:00 AM",
-          "pace_label": "18–20 mph",
-          "pace_groups": [
-            "mod"
-          ],
-          "pace_top": "mod",
-          "pace_nodrop": false,
-          "dist_display": "25 mi",
-          "venue": "Stillwaters Tavern",
-          "venue_detail": "Land O' Lakes, FL · 16729 Focus Loop, Land O Lakes, FL",
-          "area": "Weston",
-          "display_name": "Tampa Bay Cycle Sisters Girls Group Ride"
         }
       },
       {
@@ -703,45 +630,6 @@
         }
       },
       {
-        "id": "recT5veSUL9DbqemQ",
-        "createdTime": "2026-12-01T15:11:22.000Z",
-        "fields": {
-          "Ride Type": "special_event",
-          "Display on Site": true,
-          "Time": "06:30 AM",
-          "Wind Speed": 3.6,
-          "Rain Probability": 0.02,
-          "Location": "MBO Store",
-          "Organizer Instagram Profile": "https://www.instagram.com/mbo_tencycling/",
-          "Last Checked At": "2026-12-19T15:10:59.000Z",
-          "Weather Summary": "Dry (2% rain), winds 4 mph",
-          "Ride Name": "MBO Christmas Ride 2026",
-          "Day of Week": "Saturday",
-          "Status": "confirmed",
-          "Ride Date": "2026-12-19",
-          "Organizer": "MBO Ten Cycling",
-          "Pace": "20-22 mph",
-          "Distance": "62 miles",
-          "Address Note": "1100 SW 2nd Ave, Miami FL 33130"
-        },
-        "site": {
-          "time_min": 390,
-          "time_display": "6:30 AM",
-          "pace_label": "20–22 mph",
-          "pace_groups": [
-            "fast",
-            "mod"
-          ],
-          "pace_top": "fast",
-          "pace_nodrop": false,
-          "dist_display": "62 mi",
-          "venue": "MBO Store",
-          "venue_detail": "1100 SW 2nd Ave, Miami FL 33130",
-          "area": "Weston",
-          "display_name": "MBO Christmas Ride 2026"
-        }
-      },
-      {
         "id": "recU4u7cZ1aYEIWNV",
         "createdTime": "2026-03-30T01:33:52.000Z",
         "fields": {
@@ -812,40 +700,6 @@
           "venue_detail": "",
           "area": "Weston",
           "display_name": "Tuesday New Season"
-        }
-      },
-      {
-        "id": "recWfHVEv7tCuIhhF",
-        "createdTime": "2026-12-19T15:11:11.000Z",
-        "fields": {
-          "Ride Type": "special_event",
-          "Display on Site": true,
-          "Time": "07:00 AM",
-          "Wind Speed": 8.5,
-          "Rain Probability": 0.02,
-          "Location": "Alex's Bicycle Pro Shop",
-          "Organizer Instagram Profile": "https://www.instagram.com/alexbicycles/",
-          "Last Checked At": "2026-12-19T15:10:59.000Z",
-          "Weather Summary": "Dry (2% rain), winds 8 mph",
-          "Ride Name": "Alex Bicycles Saturday Morning Group Ride - A Group",
-          "Day of Week": "Saturday",
-          "Status": "confirmed",
-          "Ride Date": "2026-12-19",
-          "Organizer": "Alex's Bicycle Pro Shop",
-          "Distance": "40 mi"
-        },
-        "site": {
-          "time_min": 420,
-          "time_display": "7:00 AM",
-          "pace_label": "",
-          "pace_groups": [],
-          "pace_top": "unk",
-          "pace_nodrop": false,
-          "dist_display": "40 mi",
-          "venue": "Alex's Bicycle Pro Shop",
-          "venue_detail": "",
-          "area": "Weston",
-          "display_name": "Alex Bicycles Saturday Morning Group Ride - A Group"
         }
       },
       {
@@ -1031,12 +885,12 @@
           "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "7:00 AM",
-          "Wind Speed": 8.7,
-          "Rain Probability": 0.09,
+          "Wind Speed": 8.8,
+          "Rain Probability": 0.14,
           "Location": "Alex's Bicycle Pro Shop",
           "Organizer Instagram Profile": "https://www.instagram.com/alexbicycles/",
           "Last Checked At": "2026-12-18T15:12:15.000Z",
-          "Weather Summary": "Dry (9% rain), light winds 9 mph",
+          "Weather Summary": "Dry (14% rain), light winds 9 mph",
           "Ride Name": "Christmas Eve / Karina's Birthday Beach Ride",
           "Day of Week": "Thursday",
           "Status": "confirmed",
