@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T15:11:50.495465+00:00",
+  "generated_at": "2026-12-21T15:13:08.802681+00:00",
   "rides": {
     "records": [
       {
@@ -185,40 +185,6 @@
           "venue_detail": "",
           "area": "Weston",
           "display_name": "Team Galiz Saturday"
-        }
-      },
-      {
-        "id": "recAZb7vUaCLGeWWL",
-        "createdTime": "2026-12-09T15:11:18.000Z",
-        "fields": {
-          "Ride Type": "special_event",
-          "Display on Site": true,
-          "Time": "07:30 AM",
-          "Wind Speed": 4.5,
-          "Rain Probability": 0.0,
-          "Location": "McCoy Community Park, Orlando, FL",
-          "Organizer Instagram Profile": "https://www.instagram.com/mbo_tencycling/",
-          "Last Checked At": "2026-12-20T15:11:33.000Z",
-          "Weather Summary": "Dry (0% rain), light winds 4 mph",
-          "Ride Name": "Christmas Social Ride",
-          "Day of Week": "Sunday",
-          "Status": "confirmed",
-          "Ride Date": "2026-12-20",
-          "Organizer": "MBO Ten Cycling",
-          "Notes": "⚠️ OUT OF AREA: this ride is in Orlando, about 3 hours north of Weston."
-        },
-        "site": {
-          "time_min": 450,
-          "time_display": "7:30 AM",
-          "pace_label": "",
-          "pace_groups": [],
-          "pace_top": "unk",
-          "pace_nodrop": false,
-          "dist_display": "",
-          "venue": "McCoy Community Park",
-          "venue_detail": "Orlando, FL",
-          "area": "Weston",
-          "display_name": "Christmas Social Ride"
         }
       },
       {
@@ -885,12 +851,12 @@
           "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "7:00 AM",
-          "Wind Speed": 8.8,
-          "Rain Probability": 0.14,
+          "Wind Speed": 9.2,
+          "Rain Probability": 0.12,
           "Location": "Alex's Bicycle Pro Shop",
           "Organizer Instagram Profile": "https://www.instagram.com/alexbicycles/",
           "Last Checked At": "2026-12-18T15:12:15.000Z",
-          "Weather Summary": "Dry (14% rain), light winds 9 mph",
+          "Weather Summary": "Dry (12% rain), light winds 9 mph",
           "Ride Name": "Christmas Eve / Karina's Birthday Beach Ride",
           "Day of Week": "Thursday",
           "Status": "confirmed",
