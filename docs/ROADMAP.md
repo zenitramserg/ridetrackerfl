@@ -1,6 +1,6 @@
 # RideTrackerFL Roadmap
 
-_Last updated: 2026-12-18_
+_Last updated: 2026-12-21_
 
 ## Where things stand
 
@@ -63,6 +63,20 @@ _Last updated: 2026-12-18_
   public note starts with "⚠️ OUT OF AREA". The scan does not overwrite Location or Notes.
   The Dec 13 scan created a duplicate of it (recuQO0QmjgXn34wD), hidden 2026-12-14.
 
+- **GitHub token rotated**, 2026-12-21. The PAT that expired 2026-12-19
+  (`RidetrackerFL-Push-Long`) turned out to be unused — laptop and cloud were both on a
+  healthy token the whole time. Rotated anyway; the new one is in `config/secrets.env`
+  and SSM `/ridetrackerfl/github-token`, verified by fingerprint in both. Note: a bare
+  `git push` fails unless `config/secrets.env` is sourced first, because the repo's
+  credential helper reads `$GITHUB_TOKEN` from the environment. See the Security section.
+- **Team Galiz Christmas Holiday Ride added by hand (reciKdxfDrTKzm3j8)**, 2026-12-21.
+  The @teamgaliz story flyer gave day, place and distance but no time, so the scan
+  rejected it outright. 7:00 AM confirmed by Sergio. This is what prompted the TBA
+  change below.
+- **Rides with no start time are now saved as TBA (af9ce60)**, 2026-12-21, deployed to
+  ECR the same day. `start_time` was a hard requirement and the biggest single
+  rejection cause; such rides are now saved, flagged `needs_review` in Airtable, and
+  listed under NO START TIME in the report.
 - **@teamgaliz added to the scan (69225d4)**, 2026-12-17. Team Galiz was an Active organizer
   in Airtable (recjydED9HXzc7H6Q) and showed in the site's organizer list, but the handle was
   never in `config/accounts.json`, so its stories were never scanned. Started at 60 slides
@@ -124,6 +138,31 @@ Still to build: developer accounts, privacy page, the Capacitor/TWA shells and s
 - Budget for one rejection. Target: mid-to-late December.
 
 **Open decision:** Android first (recommended), or both in parallel?
+
+## Security — flagged for the next risk assessment
+
+Raised 2026-12-21 during the GitHub token rotation. Accepted for now, deliberately;
+revisit together rather than one at a time.
+
+- **The publishing token has no expiry.** The fine-grained PAT rotated on 2026-12-21
+  was created with no expiration date, replacing one that would have lapsed
+  2027-01-15. That removes the outage risk (an expiry takes the site offline silently),
+  at the cost of a credential that never dies on its own if it leaks. Sergio accepted
+  this trade knowingly. Revisit: set a calendar rotation, or move to a GitHub App
+  installation token, which is short-lived by design.
+- **One token serves both publishing paths.** The same PAT sits in
+  `config/secrets.env` (laptop) and SSM `/ridetrackerfl/github-token` (Fargate scan),
+  so losing it stops laptop *and* cloud publishing at once — and rotating it means
+  updating two stores in step. Two tokens with staggered expiries would isolate the
+  failure.
+- **Secrets live in a plain file next to the repo.** `config/secrets.env` holds the
+  Anthropic, Airtable and GitHub credentials in clear text at mode 600. It is
+  gitignored, and since 2026-12-21 so are its `.bak` siblings (ca5861d) — a rotation
+  backup had been sitting untracked, one `git add -A` from publication. Worth asking
+  whether the laptop should read from SSM too, rather than keeping a second copy.
+- **No secret scanning on the repo.** Nothing would catch a credential that did get
+  committed. GitHub push protection / secret scanning is free on public repos and
+  cheap insurance here.
 
 ## Costs (as of 2026-11-16)
 
