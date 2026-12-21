@@ -21,6 +21,8 @@ Sample_Screenshots_With_Ride/
 !public/organizers/thumbs/
 !public/organizers/thumbs/*.webp
 config/secrets.env
+config/secrets.env.*
+config/instagram_cookies.json.*
 *-backup-*.json
 *-backup-*.html
 *.bak-*
