@@ -139,6 +139,24 @@ Still to build: developer accounts, privacy page, the Capacitor/TWA shells and s
 
 **Open decision:** Android first (recommended), or both in parallel?
 
+### Dec 21 — per-date skips for recurring rides
+
+OMG Cycling's weekly Friday Recovery Ride was showing on Christmas Day. There
+was no way to drop one occurrence of a recurring ride: `Status: hidden` removes
+every Friday, and the frontend always re-anchors a weekly ride into the current
+7-day window, so moving `Ride Date` forward does nothing.
+
+Added a `Skip Dates` field on the Rides table (`fld1F6MElpgqcqTYz`,
+comma-separated `YYYY-MM-DD`), exported via `RIDE_FIELDS`, honoured in
+`buildItems()`. A weekly ride rolls forward 7 days at a time to its next clear
+date (capped at 54 hops); a one-off drops out. Past dates can never match a
+computed date, so entries expire by themselves — nothing to restore, which is
+why this does not need the `NO AUTO-RESTORE` convention.
+
+Dec 25 2026 is set on the Friday Recovery Ride; it now lists as Jan 1 2027.
+**Jan 1 is also a Friday** — add `2027-01-01` to the same field if that ride
+isn't running on New Year's Day either.
+
 ## Security — flagged for the next risk assessment
 
 Raised 2026-12-21 during the GitHub token rotation. Accepted for now, deliberately;
