@@ -497,6 +497,19 @@ function buildItems(records){
     if (date && isNaN(date)) date = null;
     if (weekly) { if (!date || date < today || date >= winEnd) date = nextOcc(f['Day of Week']); }
     else if (!date) date = nextOcc(f['Day of Week']);
+    // Dates this ride is NOT running (holidays, one-off cancellations), set in
+    // Airtable as comma-separated YYYY-MM-DD. A weekly ride rolls forward a
+    // week at a time to its next clear date; a one-off just drops out. Dates in
+    // the past can never match a computed date, so entries self-expire and
+    // never need clearing out.
+    const skip = new Set(String(f['Skip Dates'] || '').split(',').map(x => x.trim()).filter(Boolean));
+    if (skip.size && date && !isNaN(date)) {
+      if (weekly) {
+        let guard = 0;
+        while (skip.has(keyOf(date)) && guard++ < 54) { date = new Date(date); date.setDate(date.getDate() + 7); }
+      }
+      if (skip.has(keyOf(date))) continue;
+    }
     if (!date || isNaN(date) || date < today) continue;
     const s = siteFields(r);
     out.push({

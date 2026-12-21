@@ -50,7 +50,7 @@ RIDE_FIELDS = [
     "Rain Probability", "Wind Speed", "Ride Date", "Ride Type",
     "Featured", "Display on Site", "Is Primary Listing", "Needs Review",
     "Organizer Instagram Profile", "Rider Count", "Last Checked At",
-    "Notes",
+    "Notes", "Skip Dates",
 ]
 
 # Fields to export for organizers
