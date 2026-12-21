@@ -816,17 +816,17 @@
           "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "7:00 AM",
+          "Wind Speed": 9.2,
+          "Rain Probability": 0.12,
           "Location": "Griffin & Flamingo",
+          "Weather Summary": "Dry (12% rain), light winds 9 mph",
           "Distance": "40",
           "Ride Name": "Team Galiz Christmas Holiday Ride",
           "Day of Week": "Thursday",
           "Status": "confirmed",
           "Ride Date": "2026-12-24",
           "Organizer": "Team Galiz",
-          "Notes": "Christmas holiday ride, 40 miles. SAG vehicle.",
-          "Weather Summary": "Dry (12% rain), light winds 9 mph",
-          "Rain Probability": 0.12,
-          "Wind Speed": 9.2
+          "Notes": "Christmas holiday ride, 40 miles. SAG vehicle."
         },
         "site": {
           "time_min": 420,
