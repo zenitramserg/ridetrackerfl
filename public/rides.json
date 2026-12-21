@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T15:13:08.802681+00:00",
+  "generated_at": "2026-12-21T16:36:56.387724+00:00",
   "rides": {
     "records": [
       {
@@ -807,6 +807,39 @@
           "venue_detail": "",
           "area": "Weston",
           "display_name": "Team Galiz Wednesday Evening Ride"
+        }
+      },
+      {
+        "id": "reciKdxfDrTKzm3j8",
+        "createdTime": "2026-12-21T16:36:36.000Z",
+        "fields": {
+          "Ride Type": "special_event",
+          "Display on Site": true,
+          "Time": "7:00 AM",
+          "Location": "Griffin & Flamingo",
+          "Distance": "40",
+          "Ride Name": "Team Galiz Christmas Holiday Ride",
+          "Day of Week": "Thursday",
+          "Status": "confirmed",
+          "Ride Date": "2026-12-24",
+          "Organizer": "Team Galiz",
+          "Notes": "Christmas holiday ride, 40 miles. SAG vehicle.",
+          "Weather Summary": "Dry (12% rain), light winds 9 mph",
+          "Rain Probability": 0.12,
+          "Wind Speed": 9.2
+        },
+        "site": {
+          "time_min": 420,
+          "time_display": "7:00 AM",
+          "pace_label": "",
+          "pace_groups": [],
+          "pace_top": "unk",
+          "pace_nodrop": false,
+          "dist_display": "40 mi",
+          "venue": "Griffin & Flamingo",
+          "venue_detail": "",
+          "area": "Weston",
+          "display_name": "Team Galiz Christmas Holiday Ride"
         }
       },
       {
