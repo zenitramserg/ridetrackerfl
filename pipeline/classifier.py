@@ -122,6 +122,21 @@ def classify_ride(ride: dict) -> str:
 CONFIDENCE_FLOOR = 0.5
 
 
+def _present(val) -> bool:
+    """Treat the literal sentinel "empty string" (returned by the vision model
+    for missing fields) as falsy — same as None or ""."""
+    return bool(val) and str(val).strip().lower() != "empty string"
+
+
+def missing_start_time(ride: dict) -> bool:
+    """True when a ride passed the gate but the flyer never stated a time.
+
+    Such a ride is saved and shown as "TBA" rather than discarded, so the
+    caller flags it for review instead of silently publishing a half-record.
+    """
+    return not _present(ride.get("start_time"))
+
+
 def rejection_reason(ride: dict) -> str | None:
     """
     Return a short, printable reason this ride fails the gate, or None if it
@@ -134,12 +149,18 @@ def rejection_reason(ride: dict) -> str | None:
     2026-10-18 before anyone could see what the gate disliked.
 
     Minimum required fields:
-      - start_time   (when the ride leaves)
       - start_location (where it meets)
       - weekday OR explicit date (when in the week / calendar)
 
-    All three must be present. Rides missing any one are rejected — they
-    would show on the website with missing info and confuse users.
+    Both must be present. Rides missing either are rejected — they would show
+    on the website with missing info and confuse users.
+
+    start_time is deliberately NOT required. Plenty of real flyers give a day,
+    a place and a distance but no time (Team Galiz's Christmas Holiday Ride,
+    2026-12-21, is the case that changed this), and dropping them lost real
+    rides daily — it was the single biggest rejection cause. The site already
+    renders a timeless ride as "TBA", so these are saved and flagged for
+    review instead; see missing_start_time() and the needs_review checkbox.
     """
     raw = ride.get("raw_visible_text", "") or ""
 
@@ -167,14 +188,7 @@ def rejection_reason(ride: dict) -> str | None:
     if confidence < CONFIDENCE_FLOOR:
         return f"confidence {confidence:.2f} below {CONFIDENCE_FLOOR:.2f}"
 
-    # Treat the literal sentinel "empty string" (returned by the vision model
-    # for missing fields) as falsy — same as None or "".
-    def _present(val) -> bool:
-        return bool(val) and str(val).strip().lower() != "empty string"
-
     missing = []
-    if not _present(ride.get("start_time")):
-        missing.append(f"start_time={ride.get('start_time')!r}")
     if not _present(ride.get("start_location")):
         missing.append(f"start_location={ride.get('start_location')!r}")
     if not (_present(ride.get("weekday")) or _present(ride.get("date"))):

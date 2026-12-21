@@ -104,6 +104,9 @@ def build_report(summary: dict, outcomes: list[dict], db: list[dict],
                      f"    {_short_date(ride.get('date'))} · {ride.get('start_time') or 'no time'}"
                      f" · {ride.get('start_location') or 'no location'}",
                      f"    {_record_url(record_id)}"]
+            if not ride.get("start_time"):
+                lines.insert(2, "    ⚠ no start time on the flyer — live as TBA;"
+                                " add a time in Airtable if you know it")
             for other in _same_slot(ride, db)[:2]:
                 lines.append(f"    ⚠ also on file for {ride.get('weekday')}: '{other.get('title')}'"
                              f" {other.get('start_time') or ''} at {other.get('start_location') or '?'}"
@@ -132,9 +135,16 @@ def build_report(summary: dict, outcomes: list[dict], db: list[dict],
                 f"    {r['reason']}"
                 for r in summary.get("rejections", [])]
 
+    no_time = [f"  • {t['title']} (@{t['source_account']})"
+               f" — {_short_date(t['date']) if t.get('date') else '?'}"
+               f" · {t.get('start_location') or 'no location'}"
+               for t in summary.get("time_flagged", [])]
+
     parts = [f"{len(new)} new", f"{len(seen)} re-confirmed", f"{len(rejected)} rejected"]
     if check:
         parts.append(f"{len(check)} to check")
+    if no_time:
+        parts.append(f"{len(no_time)} without a time")
     subject = "RideTrackerFL: " + ", ".join(parts)
 
     body = []
@@ -142,11 +152,14 @@ def build_report(summary: dict, outcomes: list[dict], db: list[dict],
         body += ["NEW — already live on the site", *new, ""]
     if check:
         body += ["CHECK — the post differs from what is on file", *check, ""]
+    if no_time:
+        body += ["NO START TIME — saved and showing as TBA; add a time in Airtable",
+                 *no_time, ""]
     if rejected:
         body += ["REJECTED — not saved; the story expires within 24h", *rejected, ""]
     if seen:
         body += [f"RE-CONFIRMED ({len(seen)})", *[f"  {s}" for s in seen], ""]
-    if not (new or check or rejected or seen):
+    if not (new or check or rejected or seen or no_time):
         body += ["No rides added, changed or rejected.", ""]
     body += [f"Run: {posts_found} ride post(s) found · {summary.get('total_in_db', '?')} in DB"
              f" · site sync {site_sync}"]

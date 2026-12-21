@@ -22,7 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from pipeline.organizer import infer_organizer
-from pipeline.classifier import rejection_reason, classify_ride
+from pipeline.classifier import rejection_reason, classify_ride, missing_start_time
 from pipeline.deduplicator import deduplicate
 from pipeline.db import load_db, save_db
 
@@ -139,6 +139,7 @@ def process_batch(batch_path: Path, dry_run: bool = False) -> dict:
     # Validate and enrich incoming records
     valid_rides = []
     rejections = []
+    time_flagged = []
     skipped_not_ride = 0
     for ride in raw_batch:
         if not ride.get("is_ride_post"):
@@ -158,7 +159,21 @@ def process_batch(batch_path: Path, dry_run: bool = False) -> dict:
                                "screenshot": shot, "confidence": conf, "reason": reason})
             continue
 
-        valid_rides.append(_enrich(ride, scan_timestamp, scan_date))
+        enriched = _enrich(ride, scan_timestamp, scan_date)
+        # Saved, but the flyer never gave a time: the site will show "TBA".
+        # Flag it so it lands in Airtable's Needs Review and in the report,
+        # rather than quietly publishing a ride nobody can turn up for.
+        if missing_start_time(ride):
+            enriched["needs_review"] = True
+            time_flagged.append({
+                "title": enriched.get("title") or "(untitled)",
+                "source_account": enriched.get("source_account") or "?",
+                "date": enriched.get("date") or enriched.get("weekday"),
+                "start_location": enriched.get("start_location"),
+            })
+            print(f"[save_rides] ⚠ No start time: {enriched.get('title')!r} "
+                  f"(@{enriched.get('source_account')}) — saved as TBA, flagged for review")
+        valid_rides.append(enriched)
 
     # Deduplication + merge
     match_events = []
@@ -172,6 +187,7 @@ def process_batch(batch_path: Path, dry_run: bool = False) -> dict:
         "rejected": len(rejections),
         "skipped_not_ride": skipped_not_ride,
         "rejections": rejections,
+        "time_flagged": time_flagged,
         "match_events": match_events,
         "added_to_db": added,
         "updated_in_db": updated,
