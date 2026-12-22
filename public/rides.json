@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T20:06:08.691040+00:00",
+  "generated_at": "2026-12-22T15:13:50.917017+00:00",
   "rides": {
     "records": [
       {
@@ -48,14 +48,14 @@
           "Rain Probability": 0.01,
           "Location": "Weston Town Center",
           "Organizer Instagram Profile": "https://www.instagram.com/omg_cycling/",
-          "Last Checked At": "2026-12-16T15:11:28.000Z",
+          "Last Checked At": "2026-12-22T15:13:31.000Z",
           "Weather Summary": "Dry (1% rain), winds 4 mph",
           "Pace": "22/23 mph",
           "Distance": "30",
           "Ride Name": "Wednesday Favorite Ride",
           "Day of Week": "Wednesday",
           "Status": "confirmed",
-          "Ride Date": "2026-12-16",
+          "Ride Date": "2026-12-23",
           "Organizer": "OMG Cycling",
           "Address Note": "Behind Bank of America"
         },
@@ -73,6 +73,39 @@
           "venue_detail": "Behind Bank of America",
           "area": "Weston",
           "display_name": "Wednesday Favorite Ride"
+        }
+      },
+      {
+        "id": "rec3cvxpREdkcvU4O",
+        "createdTime": "2026-12-22T15:13:45.000Z",
+        "fields": {
+          "Ride Type": "special_event",
+          "Display on Site": true,
+          "Time": "7:00 AM",
+          "Wind Speed": 8.3,
+          "Rain Probability": 0.13,
+          "Location": "Griffin & Flamingo",
+          "Last Checked At": "2026-12-22T15:13:31.000Z",
+          "Weather Summary": "Dry (13% rain), winds 8 mph",
+          "Ride Name": "Christmas Holiday Ride",
+          "Day of Week": "Thursday",
+          "Status": "confirmed",
+          "Ride Date": "2026-12-24",
+          "Organizer": "teamgaliz",
+          "Distance": "40 mi"
+        },
+        "site": {
+          "time_min": 420,
+          "time_display": "7:00 AM",
+          "pace_label": "",
+          "pace_groups": [],
+          "pace_top": "unk",
+          "pace_nodrop": false,
+          "dist_display": "40 mi",
+          "venue": "Griffin & Flamingo",
+          "venue_detail": "",
+          "area": "Weston",
+          "display_name": "Christmas Holiday Ride"
         }
       },
       {
@@ -349,7 +382,6 @@
         "fields": {
           "Ride Type": "weekly",
           "Display on Site": true,
-          "Skip Dates": "2026-12-25",
           "Time": "6:00 AM",
           "Wind Speed": 5.1,
           "Rain Probability": 0,
@@ -525,6 +557,44 @@
         }
       },
       {
+        "id": "recNaLLkdxFl7k9He",
+        "createdTime": "2026-12-22T15:13:43.000Z",
+        "fields": {
+          "Ride Type": "special_event",
+          "Display on Site": true,
+          "Time": "06:00 AM",
+          "Wind Speed": 6.8,
+          "Rain Probability": 0.13,
+          "Location": "Weston Town Center",
+          "Organizer Instagram Profile": "https://www.instagram.com/omg_cycling/",
+          "Last Checked At": "2026-12-22T15:13:31.000Z",
+          "Weather Summary": "Dry (13% rain), winds 7 mph",
+          "Ride Name": "OMG Cycling Christmas Ride",
+          "Day of Week": "Thursday",
+          "Status": "confirmed",
+          "Ride Date": "2026-12-24",
+          "Organizer": "OMG Cycling",
+          "Pace": "22-24 mph",
+          "Distance": "30 miles",
+          "Address Note": "Behind Bank of America"
+        },
+        "site": {
+          "time_min": 360,
+          "time_display": "6:00 AM",
+          "pace_label": "22–24 mph",
+          "pace_groups": [
+            "fast"
+          ],
+          "pace_top": "fast",
+          "pace_nodrop": false,
+          "dist_display": "30 mi",
+          "venue": "Weston Town Center",
+          "venue_detail": "Behind Bank of America",
+          "area": "Weston",
+          "display_name": "OMG Cycling Christmas Ride"
+        }
+      },
+      {
         "id": "recOBO7IsIYbPmgzB",
         "createdTime": "2026-05-27T22:03:30.000Z",
         "fields": {
@@ -643,14 +713,14 @@
           "Rain Probability": 0.03,
           "Location": "Alex's Bike Shop",
           "Organizer Instagram Profile": "https://www.instagram.com/alexbicycles/",
-          "Last Checked At": "2026-12-08T15:11:47.000Z",
+          "Last Checked At": "2026-12-22T15:13:31.000Z",
           "Weather Summary": "Dry (3% rain), winds 5 mph",
           "Pace": "24/26",
           "Distance": "43",
           "Ride Name": "OMG Cycling - Tuesday New Season ",
           "Day of Week": "Tuesday",
           "Status": "confirmed",
-          "Ride Date": "2026-12-08",
+          "Ride Date": "2026-12-22",
           "Organizer": "OMG Cycling"
         },
         "site": {
