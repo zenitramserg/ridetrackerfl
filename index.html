@@ -507,6 +507,11 @@ function buildItems(records){
       if (weekly) {
         let guard = 0;
         while (skip.has(keyOf(date)) && guard++ < 54) { date = new Date(date); date.setDate(date.getDate() + 7); }
+        // Rolled clear of this week: the ride simply isn't on. Keeping it would
+        // put a weekly ride in `later`, which only ever holds one-off events and
+        // feeds the "Coming up" rail. It comes back on its own next week, when
+        // nextOcc() lands on a date that isn't skipped.
+        if (date >= winEnd) continue;
       }
       if (skip.has(keyOf(date))) continue;
     }
