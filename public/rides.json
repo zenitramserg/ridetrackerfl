@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T15:00:08.915184+00:00",
+  "generated_at": "2026-12-23T15:13:09.752375+00:00",
   "rides": {
     "records": [
       {
@@ -382,7 +382,6 @@
         "fields": {
           "Ride Type": "weekly",
           "Display on Site": true,
-          "Skip Dates": "2026-12-25",
           "Time": "6:00 AM",
           "Wind Speed": 5.1,
           "Rain Probability": 0,
@@ -568,7 +567,7 @@
           "Rain Probability": 0.03,
           "Location": "Weston Town Center",
           "Organizer Instagram Profile": "https://www.instagram.com/omg_cycling/",
-          "Last Checked At": "2026-12-22T15:13:31.000Z",
+          "Last Checked At": "2026-12-23T15:13:00.000Z",
           "Weather Summary": "Dry (3% rain), light winds 6 mph",
           "Ride Name": "OMG Cycling Christmas Ride",
           "Day of Week": "Thursday",
