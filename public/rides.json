@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T17:00:14.427134+00:00",
+  "generated_at": "2026-12-23T17:02:47.357651+00:00",
   "rides": {
     "records": [
       {
@@ -424,6 +424,7 @@
         "fields": {
           "Ride Type": "weekly",
           "Display on Site": true,
+          "Skip Dates": "2026-12-24",
           "Time": "05:30 AM",
           "Wind Speed": 2.4,
           "Rain Probability": 0,
