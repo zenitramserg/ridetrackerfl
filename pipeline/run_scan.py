@@ -69,6 +69,31 @@ def _send_report(subject: str, body: str) -> None:
         print(f"[report] ⚠ Failed to send SNS report: {e}")
 
 
+def _sync_status(push_status: str) -> str:
+    """
+    Turn git_push()'s return value into the line the report email carries.
+
+    git_push() returns "pushed", "nochange" or "blocked". Only the first two
+    mean the live site matches Airtable. "blocked" means another writer pushed
+    while this run was working, so this run's push was skipped on purpose:
+    rides.json was rebuilt but never published. Reporting that as ok is how a
+    scan comes to claim a site update that did not happen.
+
+    Anything else means this file and sync_to_site.py are out of step — most
+    likely an image built before a change to git_push(). That is the same
+    situation: the publish is unverified, so it is reported as a failure rather
+    than assumed good.
+    """
+    if push_status == "pushed":
+        return "ok — published"
+    if push_status == "nochange":
+        return "ok — nothing to publish"
+    print(f"[sync] ⚠ Site NOT updated — git_push returned {push_status!r}. "
+          "rides.json was rebuilt but is not live; the laptop sync republishes "
+          "it within the hour.")
+    return f"FAILED — not published ({push_status})"
+
+
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 def main():
@@ -220,8 +245,7 @@ def main():
 
             payload  = generate_rides_json(token)
             write_json(payload)
-            git_push(_Path(__file__).parent.parent)
-            site_sync_status = "ok"
+            site_sync_status = _sync_status(git_push(_Path(__file__).parent.parent))
         except Exception as e:
             print(f"[sync] ⚠ Site sync failed: {e}")
             print("[sync] Site continues serving previous rides.json — no outage.")
