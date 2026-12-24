@@ -96,7 +96,7 @@ table_data = [
     ],
     [
         Paragraph("Push Airtable edits to the site now (instead of within the hour)", body_style),
-        Paragraph("python3.12 -m pipeline.sync_to_site", ParagraphStyle("c", fontSize=9.5, fontName="Courier", textColor=BASE, leading=14)),
+        Paragraph("/bin/bash ~/ridetrackerfl-sync/scripts/run_sync.sh", ParagraphStyle("c", fontSize=9.5, fontName="Courier", textColor=BASE, leading=14)),
     ],
     [
         Paragraph("Log in to AWS (session expires about daily)", body_style),
@@ -104,7 +104,7 @@ table_data = [
     ],
     [
         Paragraph("Read the last sync runs", body_style),
-        Paragraph("tail -40 logs/sync.log", ParagraphStyle("c", fontSize=9.5, fontName="Courier", textColor=BASE, leading=14)),
+        Paragraph("tail -40 ~/ridetrackerfl-sync/logs/sync.log", ParagraphStyle("c", fontSize=9.5, fontName="Courier", textColor=BASE, leading=14)),
     ],
     [
         Paragraph("Run the scraper by hand on the laptop (rarely needed)", body_style),
@@ -196,7 +196,7 @@ story.append(Paragraph(
     body_style
 ))
 story.append(Spacer(1, 6))
-story.append(code_block("cd ~/ridetrackerfl && python3.12 -m pipeline.sync_to_site"))
+story.append(code_block("/bin/bash ~/ridetrackerfl-sync/scripts/run_sync.sh"))
 story.append(Spacer(1, 8))
 story.append(Paragraph(
     "The site updates within about 60 seconds. A manual sync always fetches everything fresh. "
@@ -214,7 +214,7 @@ issues = [
     (
         "Site shows old data",
         "The hourly sync only runs 5 AM to 10 PM while the laptop is awake. Run it manually:\n"
-        "cd ~/ridetrackerfl && python3.12 -m pipeline.sync_to_site\n"
+        "/bin/bash ~/ridetrackerfl-sync/scripts/run_sync.sh\n"
         "The \"Updated\" label on the site shows when the rides last changed, not when the sync last ran."
     ),
     (
@@ -248,7 +248,7 @@ issues = [
         "A code change or config change (accounts.json) is not in the daily scan or email yet",
         "AWS runs whatever image is tagged :latest; a commit alone changes nothing there. Build and push:\n"
         "cd ~/ridetrackerfl && docker build --platform linux/arm64 -t ridetrackerfl:new .\n"
-        "R=624005844966.dkr.ecr.us-east-2.amazonaws.com\n"
+        "R=$(aws sts get-caller-identity --query Account --output text).dkr.ecr.us-east-2.amazonaws.com\n"
         "aws ecr get-login-password --region us-east-2 | docker login --username AWS --password-stdin $R\n"
         "docker tag ridetrackerfl:new $R/ridetrackerfl:latest && docker push $R/ridetrackerfl:latest\n"
         "The next 10:00 AM run uses it."
@@ -286,8 +286,11 @@ issues = [
     ),
     (
         "Sync fails / git push error",
-        "Make sure you have internet connection. Run git push manually:\n"
-        "cd ~/ridetrackerfl && git push"
+        "Check the internet connection first, then run the sync again — it publishes\n"
+        "the file itself, so there is no git push for you to run by hand:\n"
+        "/bin/bash ~/ridetrackerfl-sync/scripts/run_sync.sh\n"
+        "If the log says the push was skipped because the sync clone was behind, that is\n"
+        "normal: the next run starts fresh from GitHub and republishes."
     ),
     (
         "Ride showing wrong date",
@@ -299,7 +302,7 @@ issues = [
         "requests), so a brand-new organizer record is not picked up until then. Check the "
         "Organizers record has its Avatar uploaded and Active ticked, then run a manual sync, "
         "which always fetches organizers fresh:\n"
-        "cd ~/ridetrackerfl && python3.12 -m pipeline.sync_to_site --org-cache-hours 0\n"
+        "/bin/bash ~/ridetrackerfl-sync/scripts/run_sync.sh --org-cache-hours 0\n"
         "The log should say \"Updated avatar: &lt;name&gt;.jpg\". The site updates within about "
         "60 seconds. \"Coming up\" event cards never show logos — check the ride card or the "
         "organizer profile. First seen 2026-11-18 (Harvest Drive)."
@@ -314,7 +317,7 @@ issues = [
         "Two possible causes:\n"
         "1. Active checkbox unchecked — Go to Airtable → Organizers → find organizer → check Active → run sync.\n"
         "2. Logo not yet synced — run sync to download and cache it permanently:\n"
-        "   cd ~/ridetrackerfl && python3.12 -m pipeline.sync_to_site"
+        "   /bin/bash ~/ridetrackerfl-sync/scripts/run_sync.sh"
     ),
     (
         "Duplicate ride appearing after scraper run",
@@ -326,7 +329,7 @@ issues = [
         "Weather showing wrong values",
         "Weather is refreshed automatically by the sync from Open-Meteo.\n"
         "If values look stale, just run the sync command to force a fresh fetch:\n"
-        "cd ~/ridetrackerfl && python3.12 -m pipeline.sync_to_site"
+        "/bin/bash ~/ridetrackerfl-sync/scripts/run_sync.sh"
     ),
     (
         "Adding a new organizer logo",
@@ -354,7 +357,7 @@ files = [
     ("data/rides_database.json", "Local ride cache — gitignored, stays on your machine"),
     ("public/rides.json", "Static file served to site visitors — generated by sync"),
     ("public/organizers/", "Organizer avatar images — downloaded once, served permanently from Netlify"),
-    ("logs/sync.log", "Sync job logs — check here if something seems off"),
+    ("~/ridetrackerfl-sync/logs/sync.log", "Sync job logs — check here if something seems off (the sync runs from its own clone, not this folder)"),
     ("docs/ROADMAP.md", "Current state, app plan and backlog"),
     ("data/organizers_cache.json", "Organizers saved by the hourly sync (refreshed every 12h)"),
     ("pipeline/run_scan.py", "Main scraper pipeline orchestrator"),

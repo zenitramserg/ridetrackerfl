@@ -1,15 +1,18 @@
 # RideTrackerFL Roadmap
 
-_Last updated: 2026-12-21_
+_Last updated: 2026-12-24_
 
 ## Where things stand
 
-- **Site** (ridetrackerfl.com, Netlify) is live and healthy: 26 rides, 19 organizers.
+- **Site** (ridetrackerfl.com, Netlify) is live and healthy: 28 rides, 20 organizers.
   `super-tanuki-783b85.netlify.app` serves the same site and is the one to test
   from the home network, whose filter blocks the apex domain.
-- **Laptop sync** runs `pipeline.sync_to_site` from cron hourly, 5 AM–10 PM, while the
-  Mac is awake. It pushes `public/rides.json` only when ride data actually changes
-  (e4389aa), and makes about one Airtable request per run (86c7008). The Airtable free
+- **Laptop sync** runs `scripts/run_sync.sh` from cron hourly, 5 AM–10 PM, while the
+  Mac is awake. Since 2026-12-24 it runs from a dedicated clone at
+  `~/ridetrackerfl-sync`, not from the working folder, so it can never commit or revert
+  anything anyone is editing (2b5cf4d). It pushes `public/rides.json` only when ride
+  data actually changes (e4389aa), and makes about one Airtable request per run
+  (86c7008). The Airtable free
   plan allows about 1,000 requests a month, and the 15-minute sync hit that limit on
   2026-11-15.
 - **Daily cloud scan**: ECS Fargate in us-east-2, scheduled 10:00 ET. Since the
@@ -32,6 +35,31 @@ _Last updated: 2026-12-21_
 
 ## Recently done (Dec 2026)
 
+- **The cloud scan was dropping Skip Dates, and the image was rebuilt**, 2026-12-24.
+  The ECR `:latest` image was built 2026-12-21 11:26, about 3h40m *before* 4fa7e08 added
+  "Skip Dates" to `RIDE_FIELDS`, so the scan's Phase 6 regenerated `rides.json` without
+  the field: 07c5382 stripped the skip from recHtSoEzNTxyHQBY and recEh12UqKHT2y0Lb, and
+  the 11:00 laptop sync (6afc24a) put them back. Airtable was never touched — only the
+  published file, for 48 minutes. Confirmed by inspecting the deployed image, not just by
+  timestamps. Rebuilt and pushed from 5792e5e; new digest `sha256:77de539e…`, old one
+  `sha256:4bc8be7d…`. The old image is kept locally as
+  `ridetrackerfl:rollback-20261221-1126`, because ECR keeps only 2 images and the old
+  digest will be expired. **Rolling back to it brings this bug back** — it is the image
+  that drops `Skip Dates`, so a cancelled ride reappears on the site at the next scan.
+  Roll back only for something worse, and re-skip the affected dates by hand if you do.
+- **Scan report no longer claims a site sync that did not happen** (5792e5e). Phase 6
+  discarded `git_push()`'s return value and reported "ok" regardless. See the hourly-sync
+  entry below for where the three return values came from.
+- **The hourly sync can no longer commit anything it does not own** (2b5cf4d), 2026-12-24.
+  It used to commit whatever sat in the index, so it could publish another session's
+  staged files or revert code pushed from elsewhere. Both were reproduced in a throwaway
+  repo; neither had ever happened in 900 sync commits. Three changes: the sync commit
+  carries an explicit pathspec (`public/rides.json`, `public/organizers/`); the job runs
+  from `~/ridetrackerfl-sync`, a clone nobody edits, which resets to `origin/main` at the
+  start of each run while its tree is still clean (`scripts/run_sync.sh`, crontab swapped
+  the same morning); and being behind at push time now skips that push instead of soft-
+  resetting onto it, so `git_push()` returns `"pushed"` / `"nochange"` / `"blocked"`.
+  The working folder is no longer touched by the sync at all.
 - **Linking fix (29999db) confirmed in production**: Dec 1 (MBO Christmas Ride), Dec 5
   (The Ranch Ride) and Dec 9 (MBO Christmas Social Ride) were each created as their own
   record, with no wrong links.
@@ -95,12 +123,18 @@ _Last updated: 2026-12-21_
   hidden records (see backlog). "SUPERSEDED" is not a marker.
 - **There is no out-of-area badge** on the site; the public note is the flag.
 - **After any Airtable edit**, run the laptop sync so the site updates right away:
-  `set -a && . config/secrets.env && set +a && /opt/homebrew/bin/python3.12 -m pipeline.sync_to_site --org-cache-hours 12`
+  `/bin/bash ~/ridetrackerfl-sync/scripts/run_sync.sh --org-cache-hours 12`
+  Always through that script, never `python3.12 -m pipeline.sync_to_site` by hand from
+  this folder: the script loads the token, resets the sync clone to `origin/main` while
+  its tree is still clean, and publishes from a clone nobody edits. A manual run that
+  skips it gets no reset and silently does nothing whenever the clone is behind.
 - **Weather on weekly ride cards** can be from an older date; only rides whose Ride Date is
   the coming day have a current forecast.
 - **AWS sign-in** expires every 1–2 days; run `aws login` before checking scan logs or spend.
-- **State DB edits**: `s3://ridetrackerfl-state-624005844966/state/rides_database.json` is
-  versioned; note the previous version ID before editing, for rollback.
+- **State DB edits**: the state bucket is `ridetrackerfl-state-<account-id>` —
+  `aws sts get-caller-identity --query Account --output text` gives the suffix.
+  The object is `state/rides_database.json`, versioned; note the previous version
+  ID before editing, for rollback.
 
 ## Critical path: Android and iOS apps
 
@@ -112,10 +146,12 @@ so a wrapper with no native feature is the textbook rejection. Reminders are loc
 no server, no APNs, no device tokens, and they fire offline. On the web the plugin is
 absent and the panel says reminders are delivered by the app.
 
-Still to build: developer accounts, privacy page, the Capacitor/TWA shells and store assets.
+Still to build: developer accounts, the Capacitor/TWA shells and store assets.
 
 1. **Open the Google Play developer account** ($25, plus identity verification). *Owner: Sergio.* Longest wait.
-2. **Privacy policy page** on the site. Required by both stores, because GA4 is live. *Owner: Claude.*
+2. ~~**Privacy policy page** on the site~~ — done 2026-12-21 (68e508d), live at
+   `/privacy`. Required by both stores because GA4 is live. Sergio still needs to
+   read it before either store listing cites it.
 3. **Store assets**:
    - 1024×1024 icon.
    - Maskable icon crop check. All 9 icons currently declare `any maskable`.
@@ -157,30 +193,12 @@ Dec 25 2026 is set on the Friday Recovery Ride; it now lists as Jan 1 2027.
 **Jan 1 is also a Friday** — add `2027-01-01` to the same field if that ride
 isn't running on New Year's Day either.
 
-## Security — flagged for the next risk assessment
+## Security
 
-Raised 2026-12-21 during the GitHub token rotation. Accepted for now, deliberately;
-revisit together rather than one at a time.
-
-- **The publishing token has no expiry.** The fine-grained PAT rotated on 2026-12-21
-  was created with no expiration date, replacing one that would have lapsed
-  2027-01-15. That removes the outage risk (an expiry takes the site offline silently),
-  at the cost of a credential that never dies on its own if it leaks. Sergio accepted
-  this trade knowingly. Revisit: set a calendar rotation, or move to a GitHub App
-  installation token, which is short-lived by design.
-- **One token serves both publishing paths.** The same PAT sits in
-  `config/secrets.env` (laptop) and SSM `/ridetrackerfl/github-token` (Fargate scan),
-  so losing it stops laptop *and* cloud publishing at once — and rotating it means
-  updating two stores in step. Two tokens with staggered expiries would isolate the
-  failure.
-- **Secrets live in a plain file next to the repo.** `config/secrets.env` holds the
-  Anthropic, Airtable and GitHub credentials in clear text at mode 600. It is
-  gitignored, and since 2026-12-21 so are its `.bak` siblings (ca5861d) — a rotation
-  backup had been sitting untracked, one `git add -A` from publication. Worth asking
-  whether the laptop should read from SSM too, rather than keeping a second copy.
-- **No secret scanning on the repo.** Nothing would catch a credential that did get
-  committed. GitHub push protection / secret scanning is free on public repos and
-  cheap insurance here.
+Risk items are kept off the repo, because the repo is public and the site serves it.
+They live on Sergio's Mac at `~/ridetrackerfl-private/SECURITY.md` — four accepted
+trade-offs from the 2026-12-21 token rotation, to revisit together rather than one at
+a time. A chat without the laptop folder cannot read it; ask Sergio to paste it.
 
 ## Costs (as of 2026-11-16)
 
@@ -222,6 +240,10 @@ Savings to revisit:
   by hand. Fix: never change Status on a record that is hidden or past. This also covers
   the MBO Christmas entry after Dec 19, when the next MBO Saturday 6:30 flyer could
   match it and revive the past Christmas record.
+- ~~**Cloud scan can report a sync that never happened**~~ — done 2026-12-24 (5792e5e),
+  live in the cloud the same day. Phase 6 discarded `git_push()`'s return value and set
+  `site_sync_status = "ok"` whatever happened. It now maps `"pushed"` / `"nochange"` to
+  ok and anything else, `"blocked"` included, to a reported failure.
 - ~~**Friday Recovery Ride time (OMG)**~~ — done 2026-12-10. OMG is back at 6:00 AM
   (confirmed by Sergio). Live record recEh12UqKHT2y0Lb set to 6:00 AM / Dec 11, and the
   state-DB entry 8d4ed29d re-linked to it from the SUPERSEDED record. Previous S3 version

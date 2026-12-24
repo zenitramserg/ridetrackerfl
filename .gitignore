@@ -28,6 +28,8 @@ config/instagram_cookies.json.*
 *.bak-*
 *.pdf
 ~$*
-.claude/settings.local.json
+# Agent session state: skills, local settings, transcripts. Never published —
+# a `git add -A` would otherwise sweep the lot into a public repo.
+.claude/
 config/*cookies*.json
 logs/

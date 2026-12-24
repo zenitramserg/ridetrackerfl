@@ -2,7 +2,8 @@
 
 **As of:** 2026-10-17
 **Scope:** Moving the scraper pipeline off-laptop onto scheduled AWS infrastructure.
-**Account:** 624005844966, Region `us-east-2`
+**Account:** the RideTrackerFL project account — `aws sts get-caller-identity`
+prints the ID. Region `us-east-2`.
 
 ---
 
@@ -30,7 +31,7 @@ CloudFormation stack `ridetrackerfl` in `us-east-2`:
 | Resource | Purpose |
 |---|---|
 | ECR repo `ridetrackerfl` | Holds the scraper image (~4 GB, mostly Chromium). Keeps last 2 images. |
-| S3 bucket `ridetrackerfl-state-624005844966` | `rides_database.json` dedup index, versioned, retained on stack delete. |
+| S3 bucket `ridetrackerfl-state-<account-id>` | `rides_database.json` dedup index, versioned, retained on stack delete. |
 | ECS cluster + Fargate task (ARM64, 1 vCPU / 4 GB) | Runs the scraper container. Public subnet + public IP, no inbound. |
 | EventBridge Scheduler | Triggers the task once daily at 10:00 ET. **ENABLED.** |
 | SNS topic `ridetrackerfl-alerts` | Two uses: (1) EventBridge rule alerts on any non-zero task exit, (2) the scraper publishes a per-run summary report on every successful (non-dry-run) completion. Email subscription confirmed. |
@@ -79,10 +80,15 @@ aws logs tail /ecs/ridetrackerfl --follow
 # Check schedule state
 aws scheduler get-schedule --name ridetrackerfl
 
-# Manually trigger a run (full scan)
+# Manually trigger a run (full scan). The network details come from the stack, so
+# this carries no subnet or security-group IDs of its own:
+SUBNETS=$(aws cloudformation describe-stacks --stack-name ridetrackerfl \
+  --query "Stacks[0].Parameters[?ParameterKey=='SubnetIds'].ParameterValue" --output text)
+SG=$(aws cloudformation describe-stack-resources --stack-name ridetrackerfl \
+  --query "StackResources[?ResourceType=='AWS::EC2::SecurityGroup'].PhysicalResourceId" --output text)
 aws ecs run-task --cluster ridetrackerfl --task-definition ridetrackerfl \
   --launch-type FARGATE \
-  --network-configuration "awsvpcConfiguration={subnets=[subnet-0b2003631889055b8,subnet-01b657d9c4ed6f701,subnet-0ddb8948b172e3645],securityGroups=[sg-03c943061d7b91b35],assignPublicIp=ENABLED}"
+  --network-configuration "awsvpcConfiguration={subnets=[$SUBNETS],securityGroups=[$SG],assignPublicIp=ENABLED}"
 
 # Manually trigger a run scoped to one account (lighter on Instagram/cost)
 # ...add to the command above:
