@@ -13,8 +13,11 @@ Usage:
     python3.12 -m pipeline.sync_to_site --dry-run # generate only, no push
     python3.12 -m pipeline.sync_to_site --no-push # generate, skip git push
 
-Cron (hourly, 5 AM to 10 PM):
-    0 5-22 * * * cd ~/ridetrackerfl && python3.12 -m pipeline.sync_to_site --org-cache-hours 12 >> logs/sync.log 2>&1
+Cron (hourly, 5 AM to 10 PM) runs this from a dedicated clone, never from a
+folder anyone edits, via scripts/run_sync.sh — which loads the token, resets the
+clone to origin/main while the tree is still clean, and then runs this module.
+Run it by hand the same way, so a manual run gets the same reset:
+    0 5-22 * * * /bin/bash $HOME/ridetrackerfl-sync/scripts/run_sync.sh --org-cache-hours 12 >> $HOME/ridetrackerfl-sync/logs/sync.log 2>&1
 """
 
 import argparse
@@ -634,7 +637,7 @@ def _github_api_push_file(repo_path: str, local_path: Path, token: str, commit_m
     return True
 
 
-def _git_push_via_api(repo_root: Path) -> bool:
+def _git_push_via_api(repo_root: Path) -> str:
     """
     Fallback for environments with no local git working copy (e.g. the
     ECS container, which deliberately excludes .git to keep the image
@@ -650,7 +653,7 @@ def _git_push_via_api(repo_root: Path) -> bool:
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         print("[sync] ⚠ No local .git and GITHUB_TOKEN not set — cannot push rides.json.")
-        return False
+        return "blocked"
 
     ts = datetime.now().strftime("%Y-%m-%d %H:%M")
     try:
@@ -662,10 +665,10 @@ def _git_push_via_api(repo_root: Path) -> bool:
             print(f"[sync] Pushed to GitHub via API at {ts}.")
         else:
             print("[sync] No changes detected — skipping GitHub push.")
-        return pushed
+        return "pushed" if pushed else "nochange"
     except Exception as e:
         print(f"[sync] ⚠ GitHub API push failed: {e}")
-        return False
+        return "blocked"
 
 
 # Paths this job owns. A local commit that touches anything else is real
@@ -675,19 +678,24 @@ SYNC_OWNED_PATHS = ("public/rides.json", "public/organizers/")
 
 def _reconcile_with_remote(repo_root: Path) -> bool:
     """
-    Put the local branch back on top of origin/main before committing.
+    Decide whether it is safe to commit and push this run.
 
-    Two writers push this branch: this job on the laptop, and the Fargate
-    container after its daily scan. Nothing here ever pulled, so whoever
-    pushed second was rejected as non-fast-forward and stayed rejected —
-    one collision on 2026-10-19 wedged the laptop for two days and left the
-    site refreshing only once a day, when the container ran.
+    Two writers push this branch: this job, and the Fargate container after its
+    daily scan. Nothing here ever pulled, so whoever pushed second was rejected
+    as non-fast-forward and stayed rejected — one collision on 2026-10-19 wedged
+    the laptop for two days and left the site refreshing only once a day.
 
-    `reset --soft` moves HEAD to origin/main and leaves the index and working
-    tree alone, so the rides.json written moments ago survives and the stack
-    of superseded sync commits collapses into the one commit that follows.
-    Discarding commits is only safe while they hold nothing but sync output,
-    hence the guard.
+    This used to `reset --soft` onto origin/main mid-run to clear that. It no
+    longer does. A soft reset moves HEAD but leaves the index and working tree
+    on the old tree, so the commit that followed wrote that old tree back over
+    whatever another writer had pushed — reverting their work — and left the
+    checkout dirty enough that the next `pull --ff-only` refused.
+
+    Instead the clone is reset to origin/main at the START of the run by
+    scripts/run_sync.sh, while the tree is still clean and before rides.json is
+    rebuilt. By the time we get here we are normally level with origin. If
+    another writer pushed mid-run we are behind, and the right answer is to skip
+    this push: the next run starts from origin/main and republishes.
     """
     try:
         subprocess.run(["git", "fetch", "origin", "main"], cwd=repo_root,
@@ -717,18 +725,27 @@ def _reconcile_with_remote(repo_root: Path) -> bool:
               f"Not reconciling automatically — merge or rebase by hand, then rerun.")
         return False
 
-    ahead = _count("origin/main..HEAD")
-    subprocess.run(["git", "reset", "--soft", "origin/main"],
-                   cwd=repo_root, check=True, capture_output=True, text=True)
-    print(f"[sync] Reconciled with origin/main (was {ahead} ahead, {behind} behind) — "
-          f"dropped {ahead} superseded sync commit(s), kept the files just written.")
-    return True
+    print(f"[sync] ⚠ Behind origin/main by {behind} commit(s) — another writer pushed "
+          f"mid-run. Skipping this push; the next run starts from origin/main.")
+    return False
 
 
-def git_push(repo_root: Path) -> bool:
+def git_push(repo_root: Path) -> str:
     """
     Stage rides.json, commit if changed, push.
-    Returns True if a push was made, False if nothing changed.
+
+    Returns one of:
+      "pushed"   — a commit was made and pushed
+      "nochange" — nothing to publish; the live site is already current
+      "blocked"  — could not publish. rides.json was rebuilt locally but is
+                   NOT live, and the caller should say so rather than
+                   reporting success.
+
+    The commit carries an explicit pathspec. Without one, `git commit` writes
+    whatever is in the index: anything another session had staged would ship
+    under this job's message, and after any reset the stale index would be
+    written back over newer code. With the pathspec the base tree is HEAD, so
+    only the two paths this job owns can ever move.
     """
     if not (repo_root / ".git").exists():
         return _git_push_via_api(repo_root)
@@ -744,7 +761,7 @@ def git_push(repo_root: Path) -> bool:
                 pass  # If we can't remove it, the commit will fail and report the real error
 
     if not _reconcile_with_remote(repo_root):
-        return False
+        return "blocked"
 
     try:
         # Against HEAD, not the index: a soft reset in _reconcile_with_remote
@@ -761,22 +778,23 @@ def git_push(repo_root: Path) -> bool:
             )
             if not status.stdout.strip():
                 print("[sync] No changes detected — skipping git push.")
-                return False
+                return "nochange"
 
         ts = datetime.now().strftime("%Y-%m-%d %H:%M")
         subprocess.run(["git", "add", "public/rides.json", "public/organizers/"], cwd=repo_root, check=True)
         result = subprocess.run(
-            ["git", "commit", "-m", f"chore: sync rides.json [{ts}]"],
+            ["git", "commit", "-m", f"chore: sync rides.json [{ts}]",
+             "--", "public/rides.json", "public/organizers/"],
             cwd=repo_root, check=True, capture_output=True, text=True
         )
         subprocess.run(["git", "push"], cwd=repo_root, check=True, capture_output=True)
         print(f"[sync] Pushed to GitHub at {ts}.")
-        return True
+        return "pushed"
 
     except subprocess.CalledProcessError as e:
         stderr = e.stderr.strip() if e.stderr else "(no stderr)"
         print(f"[sync] ⚠ Git error: {e} — {stderr}")
-        return False
+        return "blocked"
 
 
 # ── Main ───────────────────────────────────────────────────────────────────────
@@ -867,11 +885,15 @@ def main():
         return
 
     repo_root = Path(__file__).parent.parent
-    git_push(repo_root)
+    push_status = git_push(repo_root)
 
     print("=" * 56)
-    print(f"[sync] Done — {len(payload['rides']['records'])} rides, "
-          f"{len(payload['organizers']['records'])} organizers.")
+    if push_status == "blocked":
+        print("[sync] ⚠ Site NOT updated — the push was skipped for the reason above. "
+              "rides.json was rebuilt locally but is not live. The next run retries.")
+    else:
+        print(f"[sync] Done — {len(payload['rides']['records'])} rides, "
+              f"{len(payload['organizers']['records'])} organizers.")
 
 
 if __name__ == "__main__":
