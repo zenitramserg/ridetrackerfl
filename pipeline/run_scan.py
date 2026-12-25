@@ -94,6 +94,60 @@ def _sync_status(push_status: str) -> str:
     return f"FAILED — not published ({push_status})"
 
 
+def _sync_ok(site_sync_status: str) -> bool:
+    """
+    True when this run left the live site matching Airtable.
+
+    Must agree with _sync_status() and _sync_site_to_github(): everything they
+    can return that is not a success is prefixed "FAILED" or "failed:". A dry
+    run reports "skipped" and never reaches an email.
+    """
+    return site_sync_status.startswith("ok")
+
+
+def _sync_site_to_github(dry_run: bool) -> str:
+    """
+    Phase 6 — rebuild rides.json from Airtable and publish it. Returns the
+    status string the report email carries.
+
+    Called on both ways out of a scan: the one that found ride posts and the
+    one that found none. A quiet scan still has to publish, because Airtable
+    gets edited by hand and the laptop sync only covers the hours the Mac is
+    awake. Until 2026-12-25 the no-posts path returned before this, so a day
+    with no stories left the site on whatever it had — exactly the day a hand
+    edit is most likely to be the only change.
+
+    Not reached when the scrape health check rejects the run: it calls
+    sys.exit() in Phase 1, and SystemExit is a BaseException, so it passes
+    straight through the `except Exception` below. Keep it that way —
+    publishing from a run whose scrape was rejected would put a fresh
+    timestamp on stale data.
+    """
+    _banner("Phase 6 · Sync to Site")
+    if dry_run:
+        print("[sync] Dry run — skipping site sync.")
+        return "skipped (dry run)"
+    try:
+        from pipeline.sync_to_site import generate_rides_json, write_json, git_push
+        from pathlib import Path as _Path
+
+        token = os.environ.get("AIRTABLE_API_KEY")
+        if not token:
+            secrets_path = _Path(__file__).parent.parent / "config" / "secrets.env"
+            for line in secrets_path.read_text().splitlines():
+                if line.strip().startswith("AIRTABLE_API_KEY="):
+                    token = line.strip().split("=", 1)[1]
+                    break
+
+        payload = generate_rides_json(token)
+        write_json(payload)
+        return _sync_status(git_push(_Path(__file__).parent.parent))
+    except Exception as e:
+        print(f"[sync] ⚠ Site sync failed: {e}")
+        print("[sync] Site continues serving previous rides.json — no outage.")
+        return f"failed: {e}"
+
+
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 def main():
@@ -158,11 +212,19 @@ def main():
         _cleanup_non_ride_screenshots(scan_dir, ride_candidates)
 
     if not ride_candidates:
-        print("\nNo ride posts detected in this scan. All done.")
+        print("\nNo ride posts detected in this scan.")
+        # Nothing was scraped, but Airtable may still have been edited by hand,
+        # so the site is republished before the run ends.
+        site_sync_status = _sync_site_to_github(args.dry_run)
         if not args.dry_run:
+            ok = _sync_ok(site_sync_status)
             _send_report(
-                "RideTrackerFL: no new rides",
-                f"Scan directory: {scan_dir.name}\nRide posts found: 0\nNo changes to the database or Airtable.",
+                "RideTrackerFL: no new rides" if ok
+                else "RideTrackerFL: no new rides — SITE SYNC FAILED",
+                f"Scan directory: {scan_dir.name}\n"
+                f"Ride posts found: 0\n"
+                f"No changes to the database or Airtable.\n"
+                f"Site sync: {site_sync_status}",
             )
         return
 
@@ -227,31 +289,8 @@ def main():
     # ── Summary ───────────────────────────────────────────────────────────────
     _print_summary(summary, scan_dir)
 
-    # ── Phase 6: Sync to site ─────────────────────────────────────────────────
-    _banner("Phase 6 · Sync to Site")
-    site_sync_status = "skipped (dry run)"
-    if not args.dry_run:
-        try:
-            from pipeline.sync_to_site import generate_rides_json, write_json, git_push
-            from pathlib import Path as _Path
-
-            token = os.environ.get("AIRTABLE_API_KEY")
-            if not token:
-                secrets_path = _Path(__file__).parent.parent / "config" / "secrets.env"
-                for line in secrets_path.read_text().splitlines():
-                    if line.strip().startswith("AIRTABLE_API_KEY="):
-                        token = line.strip().split("=", 1)[1]
-                        break
-
-            payload  = generate_rides_json(token)
-            write_json(payload)
-            site_sync_status = _sync_status(git_push(_Path(__file__).parent.parent))
-        except Exception as e:
-            print(f"[sync] ⚠ Site sync failed: {e}")
-            print("[sync] Site continues serving previous rides.json — no outage.")
-            site_sync_status = f"failed: {e}"
-    else:
-        print("[sync] Dry run — skipping site sync.")
+    # ── Phase 6: Sync to site ────────────────────────────────────────────────
+    site_sync_status = _sync_site_to_github(args.dry_run)
 
     if not args.dry_run:
         from pipeline.db import load_db

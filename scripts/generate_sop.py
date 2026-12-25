@@ -80,8 +80,9 @@ story.append(Paragraph(
     "Both jobs run on their own. The scraper runs in AWS every day at 10:00 AM ET and emails a "
     "report of what it added, changed and rejected. The laptop syncs Airtable to the site every "
     "hour from 5 AM to 10 PM while it is awake. Your daily task is to read the report email and "
-    "fix anything wrong in Airtable. Commands below are run from the terminal inside the "
-    "ridetrackerfl project folder.",
+    "fix anything wrong in Airtable. Commands below run from anywhere in the terminal — "
+    "they use full paths. The one exception is the manual scraper command, which runs "
+    "from inside the ridetrackerfl project folder.",
     body_style
 ))
 story.append(Spacer(1, 8))

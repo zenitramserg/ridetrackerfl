@@ -17,9 +17,12 @@ _Last updated: 2026-12-24_
   2026-11-15.
 - **Daily cloud scan**: ECS Fargate in us-east-2, scheduled 10:00 ET. Since the
   `github-token` secret went live (Oct 17), the scan also publishes `rides.json` to the
-  site itself, so the site stays fresh even when the Mac is asleep. Runs the `:latest`
+  site itself. Until 2026-12-25 that only happened on a scan that found ride posts — a
+  quiet day published nothing, so with the Mac asleep an Airtable edit did not reach the
+  site that day. Fixed the same day; it now publishes on both paths. Runs the `:latest`
   image in ECR `ridetrackerfl`. Sends a detailed email report (NEW / CHECK / REJECTED /
-  RE-CONFIRMED, with Airtable links) through SNS.
+  RE-CONFIRMED, with Airtable links) through SNS, and the no-posts email now carries the
+  site-sync result too.
 - **Story limits**: omg_cycling and teamgaliz are at 60 slides; alexbicycles,
   teamrecoveryweston and mbo_tencycling at 40; all others at 24 (`config/accounts.json`).
 
@@ -35,6 +38,18 @@ _Last updated: 2026-12-24_
 
 ## Recently done (Dec 2026)
 
+- **A quiet scan now publishes too**, 2026-12-25. The 10:00 scan found 0 ride posts
+  (Christmas Day) and returned at `if not ride_candidates:` — before Phase 6 — so it
+  published nothing and sent a "no new rides" email that said nothing about the site.
+  With the Mac asleep that means a hand edit in Airtable does not reach the site until
+  the next laptop sync. Phase 6 is now one helper, `_sync_site_to_github()`, called on
+  both ways out of a scan, and the no-posts email carries the sync result and says
+  SITE SYNC FAILED in its subject when it did not work. Dry runs still publish nothing,
+  by two different routes: a quiet dry run reaches the helper and skips, a dry run with
+  posts returns after Phase 3. A scrape the health check rejects still cannot publish —
+  it `sys.exit()`s in Phase 1, and `SystemExit` passes straight through Phase 6's
+  `except Exception`. Skip Dates remained unproven in the cloud through all of this;
+  tomorrow's scan is the first that can prove it.
 - **The cloud scan was dropping Skip Dates, and the image was rebuilt**, 2026-12-24.
   The ECR `:latest` image was built 2026-12-21 11:26, about 3h40m *before* 4fa7e08 added
   "Skip Dates" to `RIDE_FIELDS`, so the scan's Phase 6 regenerated `rides.json` without
@@ -46,7 +61,10 @@ _Last updated: 2026-12-24_
   `ridetrackerfl:rollback-20261221-1126`, because ECR keeps only 2 images and the old
   digest will be expired. **Rolling back to it brings this bug back** — it is the image
   that drops `Skip Dates`, so a cancelled ride reappears on the site at the next scan.
-  Roll back only for something worse, and re-skip the affected dates by hand if you do.
+  Nothing has to be re-entered if that happens: `Skip Dates` lives in Airtable and is
+  only missing from what the old image *generates*, so the next `run_sync.sh` puts the
+  field back. That is exactly what happened on 2026-12-24 — the 11:00 laptop sync
+  repaired it within the hour, unprompted.
 - **Scan report no longer claims a site sync that did not happen** (5792e5e). Phase 6
   discarded `git_push()`'s return value and reported "ok" regardless. See the hourly-sync
   entry below for where the three return values came from.
