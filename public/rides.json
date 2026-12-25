@@ -157,17 +157,17 @@
           "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "7:00 AM",
+          "Wind Speed": 7.7,
+          "Rain Probability": 0,
           "Location": "Griffin & Flamingo",
+          "Weather Summary": "Dry (0% rain), light winds 8 mph",
           "Distance": "60",
           "Ride Name": "Team Galiz Last Long Ride of the Year",
           "Day of Week": "Saturday",
           "Status": "confirmed",
           "Ride Date": "2026-12-26",
           "Organizer": "Team Galiz",
-          "Notes": "Last long ride of the year. 60 miles, one group, 2 stops, SAG vehicle. Pedals up 7 AM. Let's finish the year strong!",
-          "Weather Summary": "Dry (0% rain), light winds 8 mph",
-          "Rain Probability": 0.0,
-          "Wind Speed": 7.7
+          "Notes": "Last long ride of the year. 60 miles, one group, 2 stops, SAG vehicle. Pedals up 7 AM. Let's finish the year strong!"
         },
         "site": {
           "time_min": 420,
