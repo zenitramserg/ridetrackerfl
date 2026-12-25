@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T13:00:15.463845+00:00",
+  "generated_at": "2026-12-25T18:36:36.361520+00:00",
   "rides": {
     "records": [
       {
@@ -151,40 +151,36 @@
         }
       },
       {
-        "id": "rec9tOGet7nqICQib",
-        "createdTime": "2026-05-29T22:07:39.000Z",
+        "id": "rec68PtXCuyZyndQm",
+        "createdTime": "2026-12-25T18:33:14.000Z",
         "fields": {
-          "Ride Type": "weekly",
+          "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "7:00 AM",
-          "Wind Speed": 2.7,
-          "Rain Probability": 0.06,
           "Location": "Griffin & Flamingo",
-          "Weather Summary": "Dry (6% rain), light winds 3 mph",
-          "Pace": "20-22 mph (B) / 23+ mph (A)",
-          "Distance": "52",
-          "Ride Name": "Team Galiz Saturday",
+          "Distance": "60",
+          "Ride Name": "Team Galiz Last Long Ride of the Year",
           "Day of Week": "Saturday",
           "Status": "confirmed",
-          "Ride Date": "2026-07-11",
+          "Ride Date": "2026-12-26",
           "Organizer": "Team Galiz",
-          "Notes": "Two groups: B pace 20-22 mph, A pace 23+. Rest stop at mile 35. SAG vehicle. Post-ride refreshments."
+          "Notes": "Last long ride of the year. 60 miles, one group, 2 stops, SAG vehicle. Pedals up 7 AM. Let's finish the year strong!",
+          "Weather Summary": "Dry (0% rain), light winds 8 mph",
+          "Rain Probability": 0.0,
+          "Wind Speed": 7.7
         },
         "site": {
           "time_min": 420,
           "time_display": "7:00 AM",
-          "pace_label": "20–23+ mph",
-          "pace_groups": [
-            "fast",
-            "mod"
-          ],
-          "pace_top": "fast",
+          "pace_label": "",
+          "pace_groups": [],
+          "pace_top": "unk",
           "pace_nodrop": false,
-          "dist_display": "52 mi",
+          "dist_display": "60 mi",
           "venue": "Griffin & Flamingo",
           "venue_detail": "",
           "area": "Weston",
-          "display_name": "Team Galiz Saturday"
+          "display_name": "Team Galiz Last Long Ride of the Year"
         }
       },
       {
