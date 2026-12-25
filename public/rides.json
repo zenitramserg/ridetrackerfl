@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T16:00:22.245325+00:00",
+  "generated_at": "2026-12-25T13:00:15.463845+00:00",
   "rides": {
     "records": [
       {
@@ -526,44 +526,6 @@
         }
       },
       {
-        "id": "recNaLLkdxFl7k9He",
-        "createdTime": "2026-12-22T15:13:43.000Z",
-        "fields": {
-          "Ride Type": "special_event",
-          "Display on Site": true,
-          "Time": "06:00 AM",
-          "Wind Speed": 7.6,
-          "Rain Probability": 0.02,
-          "Location": "Weston Town Center",
-          "Organizer Instagram Profile": "https://www.instagram.com/omg_cycling/",
-          "Last Checked At": "2026-12-24T15:11:52.000Z",
-          "Weather Summary": "Dry (2% rain), light winds 8 mph",
-          "Ride Name": "OMG Cycling Christmas Ride",
-          "Day of Week": "Thursday",
-          "Status": "confirmed",
-          "Ride Date": "2026-12-24",
-          "Organizer": "OMG Cycling",
-          "Pace": "22-24 mph",
-          "Distance": "30 miles",
-          "Address Note": "Behind Bank of America"
-        },
-        "site": {
-          "time_min": 360,
-          "time_display": "6:00 AM",
-          "pace_label": "22–24 mph",
-          "pace_groups": [
-            "fast"
-          ],
-          "pace_top": "fast",
-          "pace_nodrop": false,
-          "dist_display": "30 mi",
-          "venue": "Weston Town Center",
-          "venue_detail": "Behind Bank of America",
-          "area": "Weston",
-          "display_name": "OMG Cycling Christmas Ride"
-        }
-      },
-      {
         "id": "recOBO7IsIYbPmgzB",
         "createdTime": "2026-05-27T22:03:30.000Z",
         "fields": {
@@ -850,39 +812,6 @@
         }
       },
       {
-        "id": "reciKdxfDrTKzm3j8",
-        "createdTime": "2026-12-21T16:36:36.000Z",
-        "fields": {
-          "Ride Type": "special_event",
-          "Display on Site": true,
-          "Time": "7:00 AM",
-          "Wind Speed": 6.2,
-          "Rain Probability": 0.03,
-          "Location": "Griffin & Flamingo",
-          "Weather Summary": "Dry (3% rain), light winds 6 mph",
-          "Distance": "40",
-          "Ride Name": "Team Galiz Christmas Holiday Ride",
-          "Day of Week": "Thursday",
-          "Status": "confirmed",
-          "Ride Date": "2026-12-24",
-          "Organizer": "Team Galiz",
-          "Notes": "Christmas holiday ride, 40 miles. SAG vehicle."
-        },
-        "site": {
-          "time_min": 420,
-          "time_display": "7:00 AM",
-          "pace_label": "",
-          "pace_groups": [],
-          "pace_top": "unk",
-          "pace_nodrop": false,
-          "dist_display": "40 mi",
-          "venue": "Griffin & Flamingo",
-          "venue_detail": "",
-          "area": "Weston",
-          "display_name": "Team Galiz Christmas Holiday Ride"
-        }
-      },
-      {
         "id": "reck35UmKabTDKKaP",
         "createdTime": "2026-03-27T14:43:19.000Z",
         "fields": {
@@ -915,43 +844,6 @@
           "venue_detail": "Japan Inn inside Weston Town Center Plaza",
           "area": "Weston",
           "display_name": "Wild Hogs Thursday Ride"
-        }
-      },
-      {
-        "id": "recldltvB9mxrXrxo",
-        "createdTime": "2026-12-18T15:12:20.000Z",
-        "fields": {
-          "Ride Type": "special_event",
-          "Display on Site": true,
-          "Time": "7:00 AM",
-          "Wind Speed": 6.2,
-          "Rain Probability": 0.03,
-          "Location": "Alex's Bicycle Pro Shop",
-          "Organizer Instagram Profile": "https://www.instagram.com/alexbicycles/",
-          "Last Checked At": "2026-12-18T15:12:15.000Z",
-          "Weather Summary": "Dry (3% rain), light winds 6 mph",
-          "Ride Name": "Christmas Eve / Karina's Birthday Beach Ride",
-          "Day of Week": "Thursday",
-          "Status": "confirmed",
-          "Ride Date": "2026-12-24",
-          "Organizer": "Alex's Bicycle Pro Shop",
-          "Pace": "24 mph",
-          "Distance": "50 mi"
-        },
-        "site": {
-          "time_min": 420,
-          "time_display": "7:00 AM",
-          "pace_label": "24 mph",
-          "pace_groups": [
-            "fast"
-          ],
-          "pace_top": "fast",
-          "pace_nodrop": false,
-          "dist_display": "50 mi",
-          "venue": "Alex's Bicycle Pro Shop",
-          "venue_detail": "",
-          "area": "Weston",
-          "display_name": "Christmas Eve / Karina's Birthday Beach Ride"
         }
       },
       {
