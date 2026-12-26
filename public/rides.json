@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T18:36:36.361520+00:00",
+  "generated_at": "2026-12-26T15:13:05.261462+00:00",
   "rides": {
     "records": [
       {
@@ -181,6 +181,39 @@
           "venue_detail": "",
           "area": "Weston",
           "display_name": "Team Galiz Last Long Ride of the Year"
+        }
+      },
+      {
+        "id": "rec7xu42G1HNsCSUr",
+        "createdTime": "2026-12-26T15:13:00.000Z",
+        "fields": {
+          "Ride Type": "weekly",
+          "Display on Site": true,
+          "Time": "9:15 AM",
+          "Wind Speed": 6.8,
+          "Rain Probability": 0,
+          "Location": "GRIT (storefront)",
+          "Organizer Instagram Profile": "https://www.instagram.com/ride.84/",
+          "Last Checked At": "2026-12-26T15:12:55.000Z",
+          "Weather Summary": "Dry (0% rain), winds 7 mph",
+          "Ride Name": "Saturday Morning Group Run",
+          "Day of Week": "Saturday",
+          "Status": "confirmed",
+          "Ride Date": "2026-12-26",
+          "Organizer": "Alex's Bicycle Pro Shop"
+        },
+        "site": {
+          "time_min": 555,
+          "time_display": "9:15 AM",
+          "pace_label": "",
+          "pace_groups": [],
+          "pace_top": "unk",
+          "pace_nodrop": false,
+          "dist_display": "",
+          "venue": "GRIT (storefront)",
+          "venue_detail": "",
+          "area": "Weston",
+          "display_name": "Saturday Morning Group Run"
         }
       },
       {
@@ -389,12 +422,12 @@
           "Rain Probability": 0,
           "Location": "Alex's Bicycle Pro Shop",
           "Organizer Instagram Profile": "https://www.instagram.com/alexbicycles/",
-          "Last Checked At": "2026-12-12T15:11:37.000Z",
+          "Last Checked At": "2026-12-26T15:12:55.000Z",
           "Weather Summary": "Dry (0% rain), winds 6 mph",
           "Ride Name": "Alex Bike Shop Ride",
           "Day of Week": "Saturday",
           "Status": "confirmed",
-          "Ride Date": "2026-12-12",
+          "Ride Date": "2026-12-26",
           "Address Note": "16098 W State Rd 84 #3, Weston, FL 33326",
           "Organizer": "Alex's Bicycle Pro Shop",
           "Notes": "Alex's Bicycle Pro Shop now advertises the Saturday 7:00 AM ride under its own branding, starting from the shop. Previously this slot ran as Ride84 from Alex's; Ride84 has moved its start to GRIT. Bike Lab at Weston Town Center.",
