@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T15:13:00.671308+00:00",
+  "generated_at": "2026-12-28T14:00:15.176967+00:00",
   "rides": {
     "records": [
       {
@@ -559,45 +559,6 @@
         }
       },
       {
-        "id": "recN31OS5Kjg2ESD6",
-        "createdTime": "2026-12-27T15:12:54.000Z",
-        "fields": {
-          "Ride Type": "special_event",
-          "Display on Site": true,
-          "Time": "7:45 AM",
-          "Wind Speed": 3.2,
-          "Rain Probability": 0,
-          "Location": "Specialized Store",
-          "Organizer Instagram Profile": "https://www.instagram.com/mbo_tencycling/",
-          "Last Checked At": "2026-12-27T15:12:49.000Z",
-          "Weather Summary": "Dry (0% rain), winds 3 mph",
-          "Ride Name": "The Drop Miami",
-          "Day of Week": "Sunday",
-          "Status": "planned",
-          "Ride Date": "2026-12-27",
-          "Organizer": "MBO Ten Cycling",
-          "Pace": "Group A: 27-29 mph, Group B: 24-27 mph, Group C: 20-23 mph",
-          "Distance": "40 mi",
-          "Address Note": "3208 Grand Ave, Miami, FL 33133"
-        },
-        "site": {
-          "time_min": 465,
-          "time_display": "7:45 AM",
-          "pace_label": "20–29 mph",
-          "pace_groups": [
-            "fast",
-            "mod"
-          ],
-          "pace_top": "fast",
-          "pace_nodrop": false,
-          "dist_display": "40 mi",
-          "venue": "Specialized Store",
-          "venue_detail": "3208 Grand Ave, Miami, FL 33133",
-          "area": "Weston",
-          "display_name": "The Drop Miami"
-        }
-      },
-      {
         "id": "recOBO7IsIYbPmgzB",
         "createdTime": "2026-05-27T22:03:30.000Z",
         "fields": {
@@ -703,40 +664,6 @@
           "venue_detail": "",
           "area": "Weston",
           "display_name": "Unicosta Tuesday Ride"
-        }
-      },
-      {
-        "id": "recW5sYBI04ycSERT",
-        "createdTime": "2026-12-27T15:12:55.000Z",
-        "fields": {
-          "Ride Type": "special_event",
-          "Display on Site": true,
-          "Time": "07:00 AM",
-          "Wind Speed": 3.2,
-          "Rain Probability": 0,
-          "Location": "Flamingo & Griffin",
-          "Last Checked At": "2026-12-27T15:12:49.000Z",
-          "Weather Summary": "Dry (0% rain), winds 3 mph",
-          "Ride Name": "Last Ride of 2026",
-          "Day of Week": "Sunday",
-          "Status": "confirmed",
-          "Ride Date": "2026-12-27",
-          "Organizer": "teamgaliz",
-          "Distance": "45 mi",
-          "Address Note": "Flamingo & Griffin"
-        },
-        "site": {
-          "time_min": 420,
-          "time_display": "7:00 AM",
-          "pace_label": "",
-          "pace_groups": [],
-          "pace_top": "unk",
-          "pace_nodrop": false,
-          "dist_display": "45 mi",
-          "venue": "Flamingo & Griffin",
-          "venue_detail": "Flamingo & Griffin",
-          "area": "Weston",
-          "display_name": "Last Ride of 2026"
         }
       },
       {
