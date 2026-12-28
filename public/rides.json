@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T15:13:10.786795+00:00",
+  "generated_at": "2026-12-28T19:19:30.513932+00:00",
   "rides": {
     "records": [
       {
@@ -667,43 +667,6 @@
         }
       },
       {
-        "id": "recW97LHDBN40DRnQ",
-        "createdTime": "2026-06-04T23:38:50.000Z",
-        "fields": {
-          "Ride Type": "weekly",
-          "Display on Site": true,
-          "Time": "5:30 AM",
-          "Wind Speed": 5.1,
-          "Rain Probability": 0.03,
-          "Location": "Alex's Bike Shop",
-          "Organizer Instagram Profile": "https://www.instagram.com/alexbicycles/",
-          "Last Checked At": "2026-12-22T15:13:31.000Z",
-          "Weather Summary": "Dry (3% rain), winds 5 mph",
-          "Pace": "24/26",
-          "Distance": "43",
-          "Ride Name": "OMG Cycling - Tuesday New Season ",
-          "Day of Week": "Tuesday",
-          "Status": "confirmed",
-          "Ride Date": "2026-12-22",
-          "Organizer": "OMG Cycling"
-        },
-        "site": {
-          "time_min": 330,
-          "time_display": "5:30 AM",
-          "pace_label": "24–26 mph",
-          "pace_groups": [
-            "fast"
-          ],
-          "pace_top": "fast",
-          "pace_nodrop": false,
-          "dist_display": "43 mi",
-          "venue": "Alex's Bicycle Pro Shop",
-          "venue_detail": "",
-          "area": "Weston",
-          "display_name": "Tuesday New Season"
-        }
-      },
-      {
         "id": "recYIhjXHLzbywyG2",
         "createdTime": "2026-04-05T20:15:44.000Z",
         "fields": {
@@ -739,6 +702,43 @@
           "venue_detail": "Behind Bank of America",
           "area": "Weston",
           "display_name": "Monday Ride"
+        }
+      },
+      {
+        "id": "recYjAB0bYTvDceKa",
+        "createdTime": "2026-12-28T19:18:34.000Z",
+        "fields": {
+          "Ride Type": "special_event",
+          "Display on Site": true,
+          "Time": "5:30 AM",
+          "Location": "Alex's Bicycle Pro Shop",
+          "Pace": "24/26 mph",
+          "Distance": "43",
+          "Ride Name": "Camilo's Birthday Ride",
+          "Day of Week": "Tuesday",
+          "Status": "confirmed",
+          "Ride Date": "2026-12-29",
+          "Address Note": "16098 W State Rd 84 #3, Weston, FL 33326",
+          "Organizer": "OMG Cycling",
+          "Notes": "Camilo's Birthday ride, hosted by OMG Cycling with Alex's Bicycle Pro Shop. Controlled pace, 24/26 mph, 43 miles.",
+          "Weather Summary": "Dry (0% rain), light winds 9 mph",
+          "Rain Probability": 0.0,
+          "Wind Speed": 8.7
+        },
+        "site": {
+          "time_min": 330,
+          "time_display": "5:30 AM",
+          "pace_label": "24–26 mph",
+          "pace_groups": [
+            "fast"
+          ],
+          "pace_top": "fast",
+          "pace_nodrop": false,
+          "dist_display": "43 mi",
+          "venue": "Alex's Bicycle Pro Shop",
+          "venue_detail": "16098 W State Rd 84 #3, Weston, FL 33326",
+          "area": "Weston",
+          "display_name": "Camilo's Birthday Ride"
         }
       },
       {
