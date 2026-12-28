@@ -711,7 +711,10 @@
           "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "5:30 AM",
+          "Wind Speed": 8.7,
+          "Rain Probability": 0,
           "Location": "Alex's Bicycle Pro Shop",
+          "Weather Summary": "Dry (0% rain), light winds 9 mph",
           "Pace": "24/26 mph",
           "Distance": "43",
           "Ride Name": "Camilo's Birthday Ride",
@@ -720,10 +723,7 @@
           "Ride Date": "2026-12-29",
           "Address Note": "16098 W State Rd 84 #3, Weston, FL 33326",
           "Organizer": "OMG Cycling",
-          "Notes": "Camilo's Birthday ride, hosted by OMG Cycling with Alex's Bicycle Pro Shop. Controlled pace, 24/26 mph, 43 miles.",
-          "Weather Summary": "Dry (0% rain), light winds 9 mph",
-          "Rain Probability": 0.0,
-          "Wind Speed": 8.7
+          "Notes": "Camilo's Birthday ride, hosted by OMG Cycling with Alex's Bicycle Pro Shop. Controlled pace, 24/26 mph, 43 miles."
         },
         "site": {
           "time_min": 330,
