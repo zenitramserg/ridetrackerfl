@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T14:00:04.968300+00:00",
+  "generated_at": "2026-12-30T14:39:04.461528+00:00",
   "rides": {
     "records": [
       {
@@ -382,7 +382,7 @@
         "fields": {
           "Ride Type": "weekly",
           "Display on Site": true,
-          "Skip Dates": "2026-12-25",
+          "Skip Dates": "2026-12-25, 2027-01-01",
           "Time": "6:00 AM",
           "Wind Speed": 5.1,
           "Rain Probability": 0,
@@ -664,6 +664,43 @@
           "venue_detail": "",
           "area": "Weston",
           "display_name": "Unicosta Tuesday Ride"
+        }
+      },
+      {
+        "id": "recW97LHDBN40DRnQ",
+        "createdTime": "2026-06-04T23:38:50.000Z",
+        "fields": {
+          "Ride Type": "weekly",
+          "Display on Site": true,
+          "Time": "5:30 AM",
+          "Wind Speed": 5.1,
+          "Rain Probability": 0.03,
+          "Location": "Alex's Bike Shop",
+          "Organizer Instagram Profile": "https://www.instagram.com/alexbicycles/",
+          "Last Checked At": "2026-12-29T15:12:14.000Z",
+          "Weather Summary": "Dry (3% rain), winds 5 mph",
+          "Pace": "24/26",
+          "Distance": "43",
+          "Ride Name": "OMG Cycling - Tuesday New Season ",
+          "Day of Week": "Tuesday",
+          "Status": "confirmed",
+          "Ride Date": "2026-12-29",
+          "Organizer": "OMG Cycling"
+        },
+        "site": {
+          "time_min": 330,
+          "time_display": "5:30 AM",
+          "pace_label": "24–26 mph",
+          "pace_groups": [
+            "fast"
+          ],
+          "pace_top": "fast",
+          "pace_nodrop": false,
+          "dist_display": "43 mi",
+          "venue": "Alex's Bicycle Pro Shop",
+          "venue_detail": "",
+          "area": "Weston",
+          "display_name": "Tuesday New Season"
         }
       },
       {
