@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Rebuild every logo file from scripts/brand_marks.py.
 
-Usage: python3 scripts/build_brand.py
-Needs: pip install playwright pillow, plus Google Chrome.
+Usage: python3.12 scripts/build_brand.py
+Needs playwright and pillow (both in requirements.txt) plus Google Chrome. On this Mac they
+are installed for python3.12, not for the default python3.
+Re-running this rewrites every PNG even when nothing changed: Chrome's rasterisation is not
+byte-for-byte repeatable, so expect a dirty `git status` and check the diff is only noise.
 Writes brand/*.svg, icons/*.png and favicon.ico.
 """
 import io, os, sys

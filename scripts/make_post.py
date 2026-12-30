@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Make the daily Instagram post, story and caption from public/rides.json.
 
-  python3 scripts/make_post.py                    tomorrow's rides
-  python3 scripts/make_post.py --date 2027-01-02
-  python3 scripts/make_post.py --launch           Jan 1 set: cover, Sat, Sun, closing slide
+  python3.12 scripts/make_post.py                 tomorrow's rides
+  python3.12 scripts/make_post.py --date 2027-01-02
+  python3.12 scripts/make_post.py --launch        Jan 1 set: cover, Sat, Sun, closing slide
 
 Group logos are the original files in public/organizers, placed and never redrawn.
 Rides follow the same rules as the site (Skip Dates, hidden, past, duplicates). Left out:
 runs, and rides that start in Miami or Orlando.
-Needs: pip install playwright pillow, plus Google Chrome.
+Needs playwright and pillow (both in requirements.txt) plus Google Chrome. On this Mac they
+are installed for python3.12, not for the default python3 — the same interpreter the sync and
+SOP scripts use. Plain `python3` fails with ModuleNotFoundError: No module named 'playwright'.
 Output: data/posts/<date>/ (git-ignored).
 """
 import argparse, base64, html, json, mimetypes, os, re, sys, urllib.request

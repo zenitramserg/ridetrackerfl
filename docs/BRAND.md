@@ -34,7 +34,7 @@ Type is Inter: 800 for headlines and times, 700 for ride names, 400 to 500 for d
 
 ## Posts
 
-`python3 scripts/make_post.py` makes tomorrow's post (1080x1350), story (1080x1920) and caption
+`python3.12 scripts/make_post.py` makes tomorrow's post (1080x1350), story (1080x1920) and caption
 from `public/rides.json`. `--date YYYY-MM-DD` picks another day.
 
 - Group logos are the original files in `public/organizers`. Never redraw them.
@@ -43,5 +43,6 @@ from `public/rides.json`. `--date YYYY-MM-DD` picks another day.
 
 ## Changing the mark
 
-Edit `scripts/brand_marks.py`, then run `python3 scripts/build_brand.py`. It rebuilds every file.
+Edit `scripts/brand_marks.py`, then run `python3.12 scripts/build_brand.py`. It rebuilds every file.
+(`python3.12`, not `python3`: playwright and pillow are installed for 3.12 only.)
 Bump `CACHE_NAME` in `service-worker.js` too, or returning visitors keep the old icons.
