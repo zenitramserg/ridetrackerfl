@@ -146,13 +146,24 @@ def main():
     tags = '#westonfl #groupride #southfloridacycling'
     if a.launch:
         sat, sun = day + timedelta(1), day + timedelta(2)
-        (rs, ws), (ru, wu) = get(sat), get(sun)
+        # Jan 1 itself is read from the data, never assumed empty: the scan adds
+        # records daily, so a New Year's Day ride can appear after this script was
+        # written. An empty day gets the "sleep in" line; a ride gets listed.
+        (rd, _), (rs, ws), (ru, wu) = get(day), get(sat), get(sun)
+        if rd:
+            nye = (f"{len(rd)} ride{'s' if len(rd) != 1 else ''} listed for New Year's Day:\n\n{lines(rd, orgs)}\n\nThen:")
+            story_sub = f"Riding on New Year's Day,<br>then Saturday and Sunday."
+            print(f'  ! {len(rd)} ride(s) on Jan 1 — the caption lists them, but the slide set has no'
+                  f' Jan 1 slide. Add one, or run --date 2027-01-01 for a standalone post.')
+        else:
+            nye = "No group rides are listed for New Year's Day, so sleep in. The first rides of 2027:"
+            story_sub = 'The first rides of 2027<br>are Saturday and Sunday.'
         slides = {'post_1': hero('New year.<br>New kit.', 'RideTrackerFL has a new look.<br>Same job: every Weston<br>group ride, one page.', size=140),
             'post_2': day_slide(sat, rs, orgs, ws, right='First rides of 2027'), 'post_3': day_slide(sun, ru, orgs, wu, right='First rides of 2027'),
             'post_4': hero('See you<br>out there', 'Every ride, updated daily.<br><b style="color:#fff">ridetrackerfl.com</b>'),
-            'story_1': hero('New year.<br>New kit.', 'The first rides of 2027<br>are Saturday and Sunday.', 'story', size=150),
+            'story_1': hero('New year.<br>New kit.', story_sub, 'story', size=150),
             'story_2': day_slide(sat, rs, orgs, ws, 'story'), 'story_3': day_slide(sun, ru, orgs, wu, 'story')}
-        cap = (f"New year, new kit: RideTrackerFL has a new look for Weston's group rides.\n\nNo group rides are listed for New Year's Day, so sleep in. The first rides of 2027:\n\n"
+        cap = (f"New year, new kit: RideTrackerFL has a new look for Weston's group rides.\n\n{nye}\n\n"
                f"Saturday, Jan 2\n{lines(rs, orgs)}\n\nSunday, Jan 3\n{lines(ru, orgs)}\n\nIt's a holiday weekend, so check with the group before you set the alarm.\n\nLive ride list: link in bio.\n\n{tags}\n")
     else:
         rs, w = get(day)
