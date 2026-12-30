@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T15:14:12.722892+00:00",
+  "generated_at": "2026-12-30T19:47:38.573002+00:00",
   "rides": {
     "records": [
       {
@@ -452,45 +452,6 @@
         }
       },
       {
-        "id": "recHtSoEzNTxyHQBY",
-        "createdTime": "2026-04-16T00:43:55.000Z",
-        "fields": {
-          "Ride Type": "weekly",
-          "Display on Site": true,
-          "Skip Dates": "2026-12-24",
-          "Time": "05:30 AM",
-          "Wind Speed": 2.4,
-          "Rain Probability": 0,
-          "Location": "Weston Town Center",
-          "Organizer Instagram Profile": "https://www.instagram.com/omg_cycling/",
-          "Last Checked At": "2026-12-10T15:13:41.000Z",
-          "Weather Summary": "Dry (0% rain), winds 2 mph",
-          "Pace": "24 /26 mph",
-          "Distance": "40",
-          "Ride Name": "Thursday Tempo Ride",
-          "Day of Week": "Thursday",
-          "Status": "confirmed",
-          "Ride Date": "2026-12-10",
-          "Organizer": "OMG Cycling",
-          "Address Note": "Behind Bank of America"
-        },
-        "site": {
-          "time_min": 330,
-          "time_display": "5:30 AM",
-          "pace_label": "24–26 mph",
-          "pace_groups": [
-            "fast"
-          ],
-          "pace_top": "fast",
-          "pace_nodrop": false,
-          "dist_display": "40 mi",
-          "venue": "Weston Town Center",
-          "venue_detail": "Behind Bank of America",
-          "area": "Weston",
-          "display_name": "Thursday Tempo Ride"
-        }
-      },
-      {
         "id": "recJgnwpRsAuba1yA",
         "createdTime": "2026-03-30T01:33:52.000Z",
         "fields": {
@@ -701,6 +662,43 @@
           "venue_detail": "",
           "area": "Weston",
           "display_name": "Tuesday New Season"
+        }
+      },
+      {
+        "id": "recXrH8armdvXk6PA",
+        "createdTime": "2026-12-30T19:45:40.000Z",
+        "fields": {
+          "Ride Type": "special_event",
+          "Display on Site": true,
+          "Time": "7:00 AM",
+          "Location": "Weston Town Center",
+          "Pace": "22/24 mph",
+          "Distance": "30",
+          "Ride Name": "OMG Cycling Last Ride of the Year",
+          "Day of Week": "Thursday",
+          "Status": "confirmed",
+          "Ride Date": "2026-12-31",
+          "Address Note": "Behind Bank of America",
+          "Organizer": "OMG Cycling",
+          "Notes": "Last Ride of the Year. Thursday Dec 31, 7:00 AM, 30 miles, control pace 22/24 mph, Weston Town Center behind Bank of America. Let's ride into the new year together!",
+          "Weather Summary": "Dry (2% rain), light winds 11 mph",
+          "Rain Probability": 0.02,
+          "Wind Speed": 10.7
+        },
+        "site": {
+          "time_min": 420,
+          "time_display": "7:00 AM",
+          "pace_label": "22–24 mph",
+          "pace_groups": [
+            "fast"
+          ],
+          "pace_top": "fast",
+          "pace_nodrop": false,
+          "dist_display": "30 mi",
+          "venue": "Weston Town Center",
+          "venue_detail": "Behind Bank of America",
+          "area": "Weston",
+          "display_name": "OMG Cycling Last Ride of the Year"
         }
       },
       {
