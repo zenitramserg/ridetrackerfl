@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T14:39:04.461528+00:00",
+  "generated_at": "2026-12-30T15:14:12.722892+00:00",
   "rides": {
     "records": [
       {
@@ -842,6 +842,40 @@
           "venue_detail": "",
           "area": "Weston",
           "display_name": "Team Galiz Wednesday Evening Ride"
+        }
+      },
+      {
+        "id": "recjAJSBqOMNZTYi5",
+        "createdTime": "2026-12-30T15:14:08.000Z",
+        "fields": {
+          "Ride Type": "special_event",
+          "Display on Site": true,
+          "Time": "7:30 AM",
+          "Wind Speed": 10.7,
+          "Rain Probability": 0.02,
+          "Location": "Grit Bike Lab",
+          "Organizer Instagram Profile": "https://www.instagram.com/ride.84/",
+          "Last Checked At": "2026-12-30T15:14:03.000Z",
+          "Weather Summary": "Dry (2% rain), winds 11 mph",
+          "Ride Name": "Ride 84",
+          "Day of Week": "Thursday",
+          "Status": "confirmed",
+          "Ride Date": "2026-12-31",
+          "Organizer": "Alex's Bicycle Pro Shop",
+          "Distance": "45 mi"
+        },
+        "site": {
+          "time_min": 450,
+          "time_display": "7:30 AM",
+          "pace_label": "",
+          "pace_groups": [],
+          "pace_top": "unk",
+          "pace_nodrop": false,
+          "dist_display": "45 mi",
+          "venue": "GRIT Bike Lab",
+          "venue_detail": "",
+          "area": "Weston",
+          "display_name": "Ride 84"
         }
       },
       {
