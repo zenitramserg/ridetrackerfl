@@ -1,6 +1,6 @@
 # RideTrackerFL Roadmap
 
-_Last updated: 2026-12-24_
+_Last updated: 2026-12-30_
 
 ## Where things stand
 
@@ -38,6 +38,14 @@ _Last updated: 2026-12-24_
 
 ## Recently done (Dec 2026)
 
+- **Rebrand on branch `brand/flamingo`**, 2026-12-30. New flamingo mark on the site header,
+  privacy page, favicon, all icons, link preview and manifest. The 1024 px store icon and
+  separate maskable icons are done. Service worker cache is v9 so returning visitors get the
+  new icons. **To go live January 1, 2027, on Sergio's OK**: merge to `main` and push (one deploy).
+  Rules are in `docs/BRAND.md`. `scripts/make_post.py` builds the daily Instagram post, story and
+  caption with the groups' real logo files. Not touched: `pipeline/`, `config/`, so no image rebuild.
+- **MBO Sunday Ride shows area "Weston"** on the site but starts at the MBO store in Miami
+  (1100 SW 2nd Ave). Still to fix. The post script leaves it out.
 - **A quiet scan now publishes too**, 2026-12-25. The 10:00 scan found 0 ride posts
   (Christmas Day) and returned at `if not ride_candidates:` — before Phase 6 — so it
   published nothing and sent a "no new rides" email that said nothing about the site.
@@ -171,8 +179,7 @@ Still to build: developer accounts, the Capacitor/TWA shells and store assets.
    `/privacy`. Required by both stores because GA4 is live. Sergio still needs to
    read it before either store listing cites it.
 3. **Store assets**:
-   - 1024×1024 icon.
-   - Maskable icon crop check. All 9 icons currently declare `any maskable`.
+   - ~~1024×1024 icon~~ and ~~maskable icon crop check~~: done 2026-12-30 on `brand/flamingo`.
    - `manifest.json` screenshots.
    - `.well-known/assetlinks.json`.
 

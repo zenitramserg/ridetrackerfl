@@ -1,5 +1,5 @@
-const CACHE_NAME = 'ridetrackerfl-v8';
-const RUNTIME_CACHE = 'ridetrackerfl-runtime-v8';
+const CACHE_NAME = 'ridetrackerfl-v9';
+const RUNTIME_CACHE = 'ridetrackerfl-runtime-v9';
 
 // Assets to cache immediately on install
 const STATIC_ASSETS = [
