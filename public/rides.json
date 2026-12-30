@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T19:56:45.815564+00:00",
+  "generated_at": "2026-12-30T20:12:43.905304+00:00",
   "rides": {
     "records": [
       {
@@ -413,6 +413,43 @@
           "venue_detail": "16098 W State Rd 84 #3, Weston, FL 33326",
           "area": "Weston",
           "display_name": "Alex Bike Shop Ride"
+        }
+      },
+      {
+        "id": "recGVk7WOzAXGQvTO",
+        "createdTime": "2026-12-30T20:12:21.000Z",
+        "fields": {
+          "Ride Type": "special_event",
+          "Display on Site": true,
+          "Time": "8:00 AM",
+          "Location": "Alex's Bicycle Pro Shop",
+          "Pace": "23-25 mph",
+          "Distance": "45-50",
+          "Ride Name": "Weston Flyers New Year's Day Ride",
+          "Day of Week": "Friday",
+          "Status": "confirmed",
+          "Ride Date": "2027-01-01",
+          "Address Note": "16098 W State Rd 84 #3, Weston, FL 33326",
+          "Organizer": "Weston Flyers",
+          "Notes": "New Year's Day Ride. Friday 1/1/27, 8:00 AM, starts at Alex's Bicycle Pro Shop. Staying in West Broward. Pace 23-25 mph, around 45-50 miles.",
+          "Weather Summary": "Dry (0% rain), light winds 7 mph",
+          "Rain Probability": 0.0,
+          "Wind Speed": 6.8
+        },
+        "site": {
+          "time_min": 480,
+          "time_display": "8:00 AM",
+          "pace_label": "23–25 mph",
+          "pace_groups": [
+            "fast"
+          ],
+          "pace_top": "fast",
+          "pace_nodrop": false,
+          "dist_display": "45-50 mi",
+          "venue": "Alex's Bicycle Pro Shop",
+          "venue_detail": "16098 W State Rd 84 #3, Weston, FL 33326",
+          "area": "Weston",
+          "display_name": "Weston Flyers New Year's Day Ride"
         }
       },
       {
