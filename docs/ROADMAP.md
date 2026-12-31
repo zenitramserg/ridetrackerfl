@@ -227,6 +227,33 @@ Dec 25 2026 is set on the Friday Recovery Ride; it now lists as Jan 1 2027.
 **Jan 1 is also a Friday** — add `2027-01-01` to the same field if that ride
 isn't running on New Year's Day either.
 
+## Rolling back the 2027 rebrand
+
+Agreed 2026-12-31, before the launch. If the flamingo has to come off the site:
+
+```bash
+cd ~/ridetrackerfl
+git fetch && git pull --ff-only
+git revert -m 1 <the rebrand merge commit>   # -m 1 keeps main's side
+source config/secrets.env                    # a bare push fails without it
+git push                                     # second deploy, another 15 credits
+```
+
+- **Use `git revert`, not Netlify's Publish/rollback button.** Rolling back in Netlify
+  leaves `main` unchanged, so the next hourly ride sync pushes straight over the top of
+  it and the rebrand returns within the hour. The repo is the source of truth here.
+- **Visitors recover on their first visit after the revert.** Browsers bypass the HTTP
+  cache when checking for a new service worker, and Netlify sends an ETag with no
+  `Last-Modified`, so the reverted `service-worker.js` is always fetched fresh. Tested
+  both directions in one browser profile on 2026-12-30: v8→v9 and v9→v8 each switched
+  on visit 1, with the superseded caches deleted.
+- An open tab keeps the old version until it reloads, and an **installed PWA keeps the
+  home-screen icon the OS captured at install time** — that neither reverts on rollback
+  nor updates at launch without a reinstall.
+- **Any relaunch after a rollback must use cache `v10`.** Going back to `v9` would leave
+  anyone still holding a `v9` cache on the old assets, because the activate handler only
+  deletes caches whose name differs from the current one.
+
 ## Security
 
 Risk items are kept off the repo, because the repo is public and the site serves it.
@@ -256,6 +283,15 @@ Savings to revisit:
 
 ## Backlog
 
+- **Dedup misses the same ride posted under two organizers** (high priority, seen live
+  2026-12-31). The scan created "New Year's Day Ride" under Alex's Bicycle Pro Shop
+  (`reco5JAd90TyUFng2`) a day after "Weston Flyers New Year's Day Ride"
+  (`recGVk7WOzAXGQvTO`) already existed: same 8:00 AM Jan 1 start at the same shop, same
+  45-50 mi at 23-25 mph, differing only in the Organizer field. The identity key is
+  organizer + date + time, so nothing matched and the site showed one ride twice on the
+  day of the rebrand launch. Hidden by hand. Fix: match on date + time + place as well,
+  so a repost under a different handle folds into the existing record. Note this is a
+  *different* cause from the leading-zero time bug below; both produce duplicates.
 - **"Week of Month" is ignored by both the site and the posts** (from the 2026-12-30
   `brand/flamingo` review). The Airtable field exists and is documented as "1st + Sunday
   = the first Sunday of every month", but it is not in `RIDE_FIELDS`, so it never reaches
