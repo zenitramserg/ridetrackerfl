@@ -1,5 +1,5 @@
-const CACHE_NAME = 'ridetrackerfl-v8';
-const RUNTIME_CACHE = 'ridetrackerfl-runtime-v8';
+const CACHE_NAME = 'ridetrackerfl-v9';
+const RUNTIME_CACHE = 'ridetrackerfl-runtime-v9';
 
 // Assets to cache immediately on install
 const STATIC_ASSETS = [
@@ -17,7 +17,14 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE_NAME)
       .then((cache) => {
         console.log('[Service Worker] Caching static assets');
-        return cache.addAll(STATIC_ASSETS);
+        // cache: 'reload' makes each precache fetch bypass the HTTP cache. Without
+        // it addAll() may be served a copy the browser already holds from the old
+        // version, so a cache-name bump can precache the PREVIOUS release's icons
+        // and manifest and then serve them cache-first until the next bump. It was
+        // reproduced locally on a server that sends no Cache-Control; production
+        // sends max-age=0, must-revalidate, which hides it. This removes the
+        // dependency on response headers entirely.
+        return cache.addAll(STATIC_ASSETS.map((url) => new Request(url, { cache: 'reload' })));
       })
       .then(() => self.skipWaiting())
   );

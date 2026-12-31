@@ -33,3 +33,5 @@ config/instagram_cookies.json.*
 .claude/
 config/*cookies*.json
 logs/
+# Generated Instagram posts
+data/posts/

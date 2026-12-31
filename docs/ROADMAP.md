@@ -1,6 +1,6 @@
 # RideTrackerFL Roadmap
 
-_Last updated: 2026-12-24_
+_Last updated: 2026-12-30_
 
 ## Where things stand
 
@@ -38,6 +38,23 @@ _Last updated: 2026-12-24_
 
 ## Recently done (Dec 2026)
 
+- **Rebrand on branch `brand/flamingo`**, 2026-12-30. New flamingo mark on the site header,
+  privacy page, favicon, all icons, link preview and manifest. The 1024 px store icon and
+  separate maskable icons are done. Service worker cache is v9 so returning visitors get the
+  new icons. **To go live January 1, 2027, on Sergio's OK**: merge to `main` and push (one deploy).
+  Rules are in `docs/BRAND.md`. `scripts/make_post.py` builds the daily Instagram post, story and
+  caption with the groups' real logo files. Not touched: `pipeline/`, `config/`, so no image rebuild.
+  **Reviewed 2026-12-30** against a local serve of the merged result: v8→v9 upgrade, offline load
+  and rollback all tested in a browser; `rides_on()` compared with `buildItems()` across 15 dates
+  with no unexplained divergence; merge into `origin/main` conflict-free with `rides.json` keeping
+  main's version. Five fixes came out of it — precache with `cache: 'reload'` (c6de79a), versioned
+  icon URLs (b3a1ebf), a data-driven New Year's Day line (53de6be), the full mark on the privacy
+  page (cfd5e67) and the python3.12 docs (51980ae). Still open before Jan 2: where the scheduled
+  task that runs `make_post.py` executes — it needs python3.12 with playwright and pillow plus
+  Google Chrome, and falls back to a possibly-absent bundled Chromium if Chrome is not at the
+  macOS path.
+- **MBO Sunday Ride shows area "Weston"** on the site but starts at the MBO store in Miami
+  (1100 SW 2nd Ave). Still to fix. The post script leaves it out.
 - **A quiet scan now publishes too**, 2026-12-25. The 10:00 scan found 0 ride posts
   (Christmas Day) and returned at `if not ride_candidates:` — before Phase 6 — so it
   published nothing and sent a "no new rides" email that said nothing about the site.
@@ -171,8 +188,7 @@ Still to build: developer accounts, the Capacitor/TWA shells and store assets.
    `/privacy`. Required by both stores because GA4 is live. Sergio still needs to
    read it before either store listing cites it.
 3. **Store assets**:
-   - 1024×1024 icon.
-   - Maskable icon crop check. All 9 icons currently declare `any maskable`.
+   - ~~1024×1024 icon~~ and ~~maskable icon crop check~~: done 2026-12-30 on `brand/flamingo`.
    - `manifest.json` screenshots.
    - `.well-known/assetlinks.json`.
 
@@ -211,6 +227,33 @@ Dec 25 2026 is set on the Friday Recovery Ride; it now lists as Jan 1 2027.
 **Jan 1 is also a Friday** — add `2027-01-01` to the same field if that ride
 isn't running on New Year's Day either.
 
+## Rolling back the 2027 rebrand
+
+Agreed 2026-12-31, before the launch. If the flamingo has to come off the site:
+
+```bash
+cd ~/ridetrackerfl
+git fetch && git pull --ff-only
+git revert -m 1 <the rebrand merge commit>   # -m 1 keeps main's side
+source config/secrets.env                    # a bare push fails without it
+git push                                     # second deploy, another 15 credits
+```
+
+- **Use `git revert`, not Netlify's Publish/rollback button.** Rolling back in Netlify
+  leaves `main` unchanged, so the next hourly ride sync pushes straight over the top of
+  it and the rebrand returns within the hour. The repo is the source of truth here.
+- **Visitors recover on their first visit after the revert.** Browsers bypass the HTTP
+  cache when checking for a new service worker, and Netlify sends an ETag with no
+  `Last-Modified`, so the reverted `service-worker.js` is always fetched fresh. Tested
+  both directions in one browser profile on 2026-12-30: v8→v9 and v9→v8 each switched
+  on visit 1, with the superseded caches deleted.
+- An open tab keeps the old version until it reloads, and an **installed PWA keeps the
+  home-screen icon the OS captured at install time** — that neither reverts on rollback
+  nor updates at launch without a reinstall.
+- **Any relaunch after a rollback must use cache `v10`.** Going back to `v9` would leave
+  anyone still holding a `v9` cache on the old assets, because the activate handler only
+  deletes caches whose name differs from the current one.
+
 ## Security
 
 Risk items are kept off the repo, because the repo is public and the site serves it.
@@ -240,6 +283,44 @@ Savings to revisit:
 
 ## Backlog
 
+- **Dedup misses the same ride posted under two organizers** (high priority, seen live
+  2026-12-31). The scan created "New Year's Day Ride" under Alex's Bicycle Pro Shop
+  (`reco5JAd90TyUFng2`) a day after "Weston Flyers New Year's Day Ride"
+  (`recGVk7WOzAXGQvTO`) already existed: same 8:00 AM Jan 1 start at the same shop, same
+  45-50 mi at 23-25 mph, differing only in the Organizer field. The identity key is
+  organizer + date + time, so nothing matched and the site showed one ride twice on the
+  day of the rebrand launch. Hidden by hand. Fix: match on date + time + place as well,
+  so a repost under a different handle folds into the existing record. Note this is a
+  *different* cause from the leading-zero time bug below; both produce duplicates.
+- **"Week of Month" is ignored by both the site and the posts** (from the 2026-12-30
+  `brand/flamingo` review). The Airtable field exists and is documented as "1st + Sunday
+  = the first Sunday of every month", but it is not in `RIDE_FIELDS`, so it never reaches
+  `rides.json`, and neither `buildItems()` in `index.html` nor `rides_on()` in
+  `scripts/make_post.py` looks at it. A monthly ride marked this way shows up *every week*
+  in both places. Nothing is wrong today: one record has it set (`recPgzuohyW20lXb6`,
+  Alligators Group "B", "1st") and it is `past`. Fix is three parts — export the field,
+  honour it in both calculators — so do it with the shared-calculation item below.
+- **One shared ride-date calculation.** `buildItems()` and `rides_on()` independently
+  decide which rides fall on a day: weekly re-anchoring, Skip Dates roll-forward, past
+  and hidden filtering, duplicate resolution. They were compared across 15 dates on
+  2026-12-30 and agreed on every one, with the only differences being the post script's
+  deliberate exclusions (runs, out-of-area). But three divergences exist in the code and
+  are simply not triggered by current data: the site honours `Ride Date` when it falls
+  inside the 7-day window while the post script always uses `Day of Week`; the site breaks
+  duplicate ties on lowest record id while the post script keeps the first one it sees;
+  and "Week of Month" above. With `make_post.py` due to run unattended daily, these should
+  become one implementation rather than two that happen to agree.
+- **Group logos are cached until a cache-name bump.** `public/organizers/thumbs/*.webp`
+  are served cache-first by the service worker's runtime cache, so a logo replaced in
+  Airtable keeps showing the old image for anyone who has already loaded it, until
+  `CACHE_NAME` changes. Confirmed on 2026-12-30: the thumbs sit in `ridetrackerfl-runtime-v*`
+  after a normal visit. Either version the thumb filenames or move them to network-first.
+- **Redraw the small mark** (`small()` in `scripts/brand_marks.py`, shipped as
+  `brand/flamingo-small.svg`). It drops the glint and renders the glasses as a cut-out in
+  the background colour, so on a dark tile the glasses vanish and the mark loses its read
+  at 32px — the reason the privacy page moved to the full mark (cfd5e67). `BRAND.md` still
+  says 48px and under should use the small variant, which nothing now does; fix the mark,
+  then the guide.
 - **Data cleanup**:
   1. ~~Clear `airtable_record_id` only on a 404~~ — done 2026-11-20 (29999db).
   2. ~~Re-link the S3 state DB~~ — done 2026-11-20: Iker entries re-pointed, 13 wrong
