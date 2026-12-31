@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T15:11:54.476741+00:00",
+  "generated_at": "2026-12-31T15:44:37.983846+00:00",
   "rides": {
     "records": [
       {
@@ -916,43 +916,6 @@
           "venue_detail": "Japan Inn inside Weston Town Center Plaza",
           "area": "Weston",
           "display_name": "Wild Hogs Thursday Ride"
-        }
-      },
-      {
-        "id": "reco5JAd90TyUFng2",
-        "createdTime": "2026-12-31T15:11:47.000Z",
-        "fields": {
-          "Ride Type": "special_event",
-          "Display on Site": true,
-          "Time": "8:00 AM",
-          "Wind Speed": 5.7,
-          "Rain Probability": 0,
-          "Location": "Alex's Bicycle Pro Shop",
-          "Organizer Instagram Profile": "https://www.instagram.com/alexbicycles/",
-          "Last Checked At": "2026-12-31T15:11:42.000Z",
-          "Weather Summary": "Dry (0% rain), winds 6 mph",
-          "Ride Name": "New Year's Day Ride",
-          "Day of Week": "Friday",
-          "Status": "confirmed",
-          "Ride Date": "2027-01-01",
-          "Organizer": "Alex's Bicycle Pro Shop",
-          "Pace": "23-25 mph",
-          "Distance": "45-50 miles"
-        },
-        "site": {
-          "time_min": 480,
-          "time_display": "8:00 AM",
-          "pace_label": "23–25 mph",
-          "pace_groups": [
-            "fast"
-          ],
-          "pace_top": "fast",
-          "pace_nodrop": false,
-          "dist_display": "45-50 mi",
-          "venue": "Alex's Bicycle Pro Shop",
-          "venue_detail": "",
-          "area": "Weston",
-          "display_name": "New Year's Day Ride"
         }
       },
       {
