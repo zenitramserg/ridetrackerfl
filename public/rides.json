@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T01:04:08.086593+00:00",
+  "generated_at": "2027-01-02T15:11:41.494946+00:00",
   "rides": {
     "records": [
       {
@@ -428,12 +428,12 @@
           "Rain Probability": 0,
           "Location": "Alex's Bicycle Pro Shop",
           "Organizer Instagram Profile": "https://www.instagram.com/alexbicycles/",
-          "Last Checked At": "2026-12-26T15:12:55.000Z",
+          "Last Checked At": "2027-01-02T15:11:29.000Z",
           "Weather Summary": "Dry (0% rain), winds 6 mph",
           "Ride Name": "Alex Bike Shop Ride",
           "Day of Week": "Saturday",
           "Status": "confirmed",
-          "Ride Date": "2026-12-26",
+          "Ride Date": "2027-01-03",
           "Address Note": "16098 W State Rd 84 #3, Weston, FL 33326",
           "Organizer": "Alex's Bicycle Pro Shop",
           "Notes": "Alex's Bicycle Pro Shop now advertises the Saturday 7:00 AM ride under its own branding, starting from the shop. Previously this slot ran as Ride84 from Alex's; Ride84 has moved its start to GRIT. Bike Lab at Weston Town Center.",
@@ -451,43 +451,6 @@
           "venue_detail": "16098 W State Rd 84 #3, Weston, FL 33326",
           "area": "Weston",
           "display_name": "Alex Bike Shop Ride"
-        }
-      },
-      {
-        "id": "recGVk7WOzAXGQvTO",
-        "createdTime": "2026-12-30T20:12:21.000Z",
-        "fields": {
-          "Ride Type": "special_event",
-          "Display on Site": true,
-          "Time": "8:00 AM",
-          "Wind Speed": 6.8,
-          "Rain Probability": 0,
-          "Location": "Alex's Bicycle Pro Shop",
-          "Weather Summary": "Dry (0% rain), light winds 7 mph",
-          "Pace": "23-25 mph",
-          "Distance": "45-50",
-          "Ride Name": "Weston Flyers New Year's Day Ride",
-          "Day of Week": "Friday",
-          "Status": "confirmed",
-          "Ride Date": "2027-01-01",
-          "Address Note": "16098 W State Rd 84 #3, Weston, FL 33326",
-          "Organizer": "Weston Flyers",
-          "Notes": "New Year's Day Ride. Friday 1/1/27, 8:00 AM, starts at Alex's Bicycle Pro Shop. Staying in West Broward. Pace 23-25 mph, around 45-50 miles."
-        },
-        "site": {
-          "time_min": 480,
-          "time_display": "8:00 AM",
-          "pace_label": "23–25 mph",
-          "pace_groups": [
-            "fast"
-          ],
-          "pace_top": "fast",
-          "pace_nodrop": false,
-          "dist_display": "45-50 mi",
-          "venue": "Alex's Bicycle Pro Shop",
-          "venue_detail": "16098 W State Rd 84 #3, Weston, FL 33326",
-          "area": "Weston",
-          "display_name": "Weston Flyers New Year's Day Ride"
         }
       },
       {
@@ -884,14 +847,54 @@
         }
       },
       {
+        "id": "recdWkJrajxIMSc2R",
+        "createdTime": "2027-01-02T15:11:35.000Z",
+        "fields": {
+          "Ride Type": "weekly",
+          "Display on Site": true,
+          "Time": "08:00 AM",
+          "Wind Speed": 5,
+          "Rain Probability": 0,
+          "Location": "Griffin & Flamingo",
+          "Last Checked At": "2027-01-02T15:11:29.000Z",
+          "Weather Summary": "Dry (0% rain), winds 5 mph",
+          "Ride Name": "First Ride of the Year 2027 - Team Galiz",
+          "Day of Week": "Saturday",
+          "Status": "confirmed",
+          "Ride Date": "2027-01-02",
+          "Organizer": "teamgaliz",
+          "Pace": "Group A 23+ MPH, Group B 20-22 MPH",
+          "Address Note": "Griffin & Flamingo"
+        },
+        "site": {
+          "time_min": 480,
+          "time_display": "8:00 AM",
+          "pace_label": "20–23+ mph",
+          "pace_groups": [
+            "fast",
+            "mod"
+          ],
+          "pace_top": "fast",
+          "pace_nodrop": false,
+          "dist_display": "",
+          "venue": "Griffin & Flamingo",
+          "venue_detail": "Griffin & Flamingo",
+          "area": "Weston",
+          "display_name": "First Ride of the Year 2027 - Team Galiz"
+        }
+      },
+      {
         "id": "recjQieWXMRWFecla",
         "createdTime": "2027-01-02T00:46:02.000Z",
         "fields": {
           "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "7:00 AM",
+          "Wind Speed": 4.5,
+          "Rain Probability": 0,
           "Location": "Weston Town Center",
           "Organizer Instagram Profile": "https://www.instagram.com/omg_cycling/",
+          "Weather Summary": "Dry (0% rain), light winds 4 mph",
           "Pace": "23-25mph",
           "Distance": "42/52/62",
           "Ride Name": "Saturday Palomos 2.0",
@@ -900,10 +903,7 @@
           "Ride Date": "2027-01-02",
           "Address Note": "Behind Graziano's",
           "Organizer": "OMG Cycling",
-          "Notes": "Later start this Saturday: 7:00 AM instead of 6:30. Weston Town Center, behind Graziano's. 42/52/62 miles, control pace 23/25 mph.",
-          "Weather Summary": "Dry (0% rain), light winds 4 mph",
-          "Rain Probability": 0.0,
-          "Wind Speed": 4.5
+          "Notes": "Later start this Saturday: 7:00 AM instead of 6:30. Weston Town Center, behind Graziano's. 42/52/62 miles, control pace 23/25 mph."
         },
         "site": {
           "time_min": 420,
@@ -963,7 +963,10 @@
           "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "7:30 AM",
+          "Wind Speed": 4.8,
+          "Rain Probability": 0,
           "Location": "Epic Cycles Weston",
+          "Weather Summary": "Dry (0% rain), light winds 5 mph",
           "Distance": "50",
           "Ride Name": "Coach Peter Aldridge Birthday Ride",
           "Day of Week": "Sunday",
@@ -971,10 +974,7 @@
           "Ride Date": "2027-01-03",
           "Address Note": "1390 SW 160th Ave, Sunrise, FL",
           "Organizer": "Team Galiz",
-          "Notes": "Birthday ride for Coach Peter Aldridge, joined by Team Galiz. Sunday, January 3, 7:30 AM start at Epic Cycles Weston, 50 miles. Lunch served after: jerk chicken, festival, pasta and refreshments. Raffle for bike parts and a TV.",
-          "Weather Summary": "Dry (0% rain), light winds 5 mph",
-          "Rain Probability": 0.0,
-          "Wind Speed": 4.8
+          "Notes": "Birthday ride for Coach Peter Aldridge, joined by Team Galiz. Sunday, January 3, 7:30 AM start at Epic Cycles Weston, 50 miles. Lunch served after: jerk chicken, festival, pasta and refreshments. Raffle for bike parts and a TV."
         },
         "site": {
           "time_min": 450,
@@ -997,17 +997,17 @@
           "Ride Type": "special_event",
           "Display on Site": true,
           "Time": "8:00 AM",
+          "Wind Speed": 4.5,
+          "Rain Probability": 0,
           "Location": "Griffin & Flamingo",
+          "Weather Summary": "Dry (0% rain), light winds 4 mph",
           "Pace": "20-22 mph (B) / 23+ mph (A)",
           "Ride Name": "Team Galiz First Ride of the Year",
           "Day of Week": "Saturday",
           "Status": "confirmed",
           "Ride Date": "2027-01-02",
           "Organizer": "Team Galiz",
-          "Notes": "First Ride of the Year 2027. Saturday, January 2, pedals up 8:00 AM at Griffin & Flamingo. Group A 23+ mph, Group B 20-22 mph. SAG vehicle. Drinks sponsored by Hugo.",
-          "Weather Summary": "Dry (0% rain), light winds 4 mph",
-          "Rain Probability": 0.0,
-          "Wind Speed": 4.5
+          "Notes": "First Ride of the Year 2027. Saturday, January 2, pedals up 8:00 AM at Griffin & Flamingo. Group A 23+ mph, Group B 20-22 mph. SAG vehicle. Drinks sponsored by Hugo."
         },
         "site": {
           "time_min": 480,
@@ -1100,6 +1100,45 @@
           "venue_detail": "Weston Town Center — behind Graziano's",
           "area": "Weston",
           "display_name": "Saturday Palomos 2.0"
+        }
+      },
+      {
+        "id": "recxTxAruoDSv3be6",
+        "createdTime": "2027-01-02T15:11:34.000Z",
+        "fields": {
+          "Ride Type": "weekly",
+          "Display on Site": true,
+          "Time": "7:30 AM",
+          "Wind Speed": 4.8,
+          "Rain Probability": 0,
+          "Location": "MBO Brickell",
+          "Organizer Instagram Profile": "https://www.instagram.com/mbo_tencycling/",
+          "Last Checked At": "2027-01-02T15:11:29.000Z",
+          "Weather Summary": "Dry (0% rain), winds 5 mph",
+          "Ride Name": "First Ride of 2027",
+          "Day of Week": "Saturday",
+          "Status": "confirmed",
+          "Ride Date": "2027-01-02",
+          "Organizer": "MBO Ten Cycling",
+          "Pace": "20-22 mph",
+          "Distance": "45-50 mi",
+          "Address Note": "1100 SW 2nd Avenue, Miami, FL 33130"
+        },
+        "site": {
+          "time_min": 450,
+          "time_display": "7:30 AM",
+          "pace_label": "20–22 mph",
+          "pace_groups": [
+            "fast",
+            "mod"
+          ],
+          "pace_top": "fast",
+          "pace_nodrop": false,
+          "dist_display": "45-50 mi",
+          "venue": "MBO Brickell",
+          "venue_detail": "1100 SW 2nd Avenue, Miami, FL 33130",
+          "area": "Weston",
+          "display_name": "First Ride of 2027"
         }
       }
     ]
