@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T15:15:30.218121+00:00",
+  "generated_at": "2027-01-02T01:04:08.086593+00:00",
   "rides": {
     "records": [
       {
@@ -120,6 +120,7 @@
         "fields": {
           "Ride Type": "weekly",
           "Display on Site": true,
+          "Skip Dates": "2027-01-03",
           "Time": "7:00 AM",
           "Wind Speed": 0.6,
           "Rain Probability": 0,
@@ -189,6 +190,7 @@
         "fields": {
           "Ride Type": "weekly",
           "Display on Site": true,
+          "Skip Dates": "2027-01-02",
           "Time": "7:00 AM",
           "Wind Speed": 2.7,
           "Rain Probability": 0.06,
@@ -882,6 +884,44 @@
         }
       },
       {
+        "id": "recjQieWXMRWFecla",
+        "createdTime": "2027-01-02T00:46:02.000Z",
+        "fields": {
+          "Ride Type": "special_event",
+          "Display on Site": true,
+          "Time": "7:00 AM",
+          "Location": "Weston Town Center",
+          "Organizer Instagram Profile": "https://www.instagram.com/omg_cycling/",
+          "Pace": "23-25mph",
+          "Distance": "42/52/62",
+          "Ride Name": "Saturday Palomos 2.0",
+          "Day of Week": "Saturday",
+          "Status": "confirmed",
+          "Ride Date": "2027-01-02",
+          "Address Note": "Behind Graziano's",
+          "Organizer": "OMG Cycling",
+          "Notes": "Later start this Saturday: 7:00 AM instead of 6:30. Weston Town Center, behind Graziano's. 42/52/62 miles, control pace 23/25 mph.",
+          "Weather Summary": "Dry (0% rain), light winds 4 mph",
+          "Rain Probability": 0.0,
+          "Wind Speed": 4.5
+        },
+        "site": {
+          "time_min": 420,
+          "time_display": "7:00 AM",
+          "pace_label": "23–25 mph",
+          "pace_groups": [
+            "fast"
+          ],
+          "pace_top": "fast",
+          "pace_nodrop": false,
+          "dist_display": "42/52/62 mi",
+          "venue": "Weston Town Center",
+          "venue_detail": "Behind Graziano's",
+          "area": "Weston",
+          "display_name": "Saturday Palomos 2.0"
+        }
+      },
+      {
         "id": "reck35UmKabTDKKaP",
         "createdTime": "2026-03-27T14:43:19.000Z",
         "fields": {
@@ -914,6 +954,76 @@
           "venue_detail": "Japan Inn inside Weston Town Center Plaza",
           "area": "Weston",
           "display_name": "Wild Hogs Thursday Ride"
+        }
+      },
+      {
+        "id": "recohqBob4W1vLVef",
+        "createdTime": "2027-01-02T00:39:40.000Z",
+        "fields": {
+          "Ride Type": "special_event",
+          "Display on Site": true,
+          "Time": "7:30 AM",
+          "Location": "Epic Cycles Weston",
+          "Distance": "50",
+          "Ride Name": "Coach Peter Aldridge Birthday Ride",
+          "Day of Week": "Sunday",
+          "Status": "confirmed",
+          "Ride Date": "2027-01-03",
+          "Address Note": "1390 SW 160th Ave, Sunrise, FL",
+          "Organizer": "Team Galiz",
+          "Notes": "Birthday ride for Coach Peter Aldridge, joined by Team Galiz. Sunday, January 3, 7:30 AM start at Epic Cycles Weston, 50 miles. Lunch served after: jerk chicken, festival, pasta and refreshments. Raffle for bike parts and a TV.",
+          "Weather Summary": "Dry (0% rain), light winds 5 mph",
+          "Rain Probability": 0.0,
+          "Wind Speed": 4.8
+        },
+        "site": {
+          "time_min": 450,
+          "time_display": "7:30 AM",
+          "pace_label": "",
+          "pace_groups": [],
+          "pace_top": "unk",
+          "pace_nodrop": false,
+          "dist_display": "50 mi",
+          "venue": "Epic Cycles Weston",
+          "venue_detail": "1390 SW 160th Ave, Sunrise, FL",
+          "area": "Weston",
+          "display_name": "Coach Peter Aldridge Birthday Ride"
+        }
+      },
+      {
+        "id": "recpxgdPEijWZvFeX",
+        "createdTime": "2027-01-02T00:39:40.000Z",
+        "fields": {
+          "Ride Type": "special_event",
+          "Display on Site": true,
+          "Time": "8:00 AM",
+          "Location": "Griffin & Flamingo",
+          "Pace": "20-22 mph (B) / 23+ mph (A)",
+          "Ride Name": "Team Galiz First Ride of the Year",
+          "Day of Week": "Saturday",
+          "Status": "confirmed",
+          "Ride Date": "2027-01-02",
+          "Organizer": "Team Galiz",
+          "Notes": "First Ride of the Year 2027. Saturday, January 2, pedals up 8:00 AM at Griffin & Flamingo. Group A 23+ mph, Group B 20-22 mph. SAG vehicle. Drinks sponsored by Hugo.",
+          "Weather Summary": "Dry (0% rain), light winds 4 mph",
+          "Rain Probability": 0.0,
+          "Wind Speed": 4.5
+        },
+        "site": {
+          "time_min": 480,
+          "time_display": "8:00 AM",
+          "pace_label": "20–23+ mph",
+          "pace_groups": [
+            "fast",
+            "mod"
+          ],
+          "pace_top": "fast",
+          "pace_nodrop": false,
+          "dist_display": "",
+          "venue": "Griffin & Flamingo",
+          "venue_detail": "",
+          "area": "Weston",
+          "display_name": "Team Galiz First Ride of the Year"
         }
       },
       {
@@ -957,6 +1067,7 @@
         "fields": {
           "Ride Type": "weekly",
           "Display on Site": true,
+          "Skip Dates": "2027-01-02",
           "Time": "6:30 AM",
           "Wind Speed": 12.2,
           "Rain Probability": 0.02,
